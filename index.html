@@ -2,17 +2,29 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>THE COMPUTER POINT | Advanced Tech Education</title>
+    
+    <!-- Dynamic Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
     <!-- Tailwind Config for Custom Theme -->
     <script>
         tailwind.config = {
@@ -23,814 +35,176 @@
                         display: ['Space Grotesk', 'sans-serif'],
                     },
                     colors: {
-                        dark: '#030712', // Very dark slate
+                        dark: '#030712', 
                         darker: '#000000',
-                        card: 'rgba(17, 24, 39, 0.7)',
                         primary: '#00f0ff', // Neon Cyan
                         secondary: '#3b82f6', // Electric Blue
                         accent: '#8b5cf6', // Purple
-                    },
-                    backgroundImage: {
-                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                        'tech-grid': 'linear-gradient(to right, #1f2937 1px, transparent 1px), linear-gradient(to bottom, #1f2937 1px, transparent 1px)',
+                        adminBg: '#050b14'
                     },
                     animation: {
-                        'blob': 'blob 7s infinite',
+                        'blob': 'blob 10s infinite',
                         'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'floatSlow': 'floatSlow 10s ease-in-out infinite',
+                        'glow': 'glow 4s ease-in-out infinite',
+                        'modal-enter': 'modalEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
                     },
                     keyframes: {
                         blob: {
                             '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.05)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
                             '100%': { transform: 'translate(0px, 0px) scale(1)' },
                         },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-20px)' },
-                        }
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+                        floatSlow: { '0%, 100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(-30px) rotate(5deg)' } },
+                        glow: { '0%, 100%': { opacity: '0.4', transform: 'scale(1)' }, '50%': { opacity: '1', transform: 'scale(1.1)' } },
+                        modalEnter: { '0%': { opacity: '0', transform: 'scale(0.95) translateY(10px)' }, '100%': { opacity: '1', transform: 'scale(1) translateY(0)' } },
                     }
                 }
             }
         }
     </script>
 
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <!-- Swiper CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-    
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
     <style>
-        /* Custom Styles & Utilities */
-        body {
-            background-color: #030712;
-            color: #f3f4f6;
-            overflow-x: hidden;
-        }
-
+        body { background-color: #030712; color: #f3f4f6; overflow-x: hidden; }
+        
         .text-gradient {
             background: linear-gradient(to right, #00f0ff, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
-
         .text-gradient-purple {
             background: linear-gradient(to right, #00f0ff, #8b5cf6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
 
-        .glass-card {
-            background: rgba(17, 24, 39, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
+        /* Glassmorphism Utilities */
+        .glass-panel { 
+            background: rgba(17, 24, 39, 0.5); 
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); 
+        }
+        .glass-card { 
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 100%); 
+            backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        }
+        .glass-card:hover { 
+            transform: translateY(-10px); border-color: rgba(0, 240, 255, 0.3); 
+            box-shadow: 0 15px 40px -10px rgba(0, 240, 255, 0.2); 
+        }
+        .glass-input { 
+            background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.1); color: white; transition: all 0.2s ease; 
+        }
+        .glass-input:focus { 
+            outline: none; border-color: #00f0ff; box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.2); background: rgba(0, 0, 0, 0.6); 
         }
 
-        .glass-card:hover {
-            border-color: rgba(0, 240, 255, 0.3);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.05);
-            transform: translateY(-5px);
-        }
-
-        .btn-glow {
-            position: relative;
-        }
-        
+        .btn-glow { position: relative; }
         .btn-glow::before {
-            content: '';
-            position: absolute;
-            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
             background: linear-gradient(45deg, #00f0ff, #3b82f6, #8b5cf6, #00f0ff);
-            z-index: -1;
-            filter: blur(10px);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: inherit;
+            z-index: -1; filter: blur(10px); opacity: 0; transition: opacity 0.3s ease; border-radius: inherit;
         }
+        .btn-glow:hover::before { opacity: 0.7; }
 
-        .btn-glow:hover::before {
-            opacity: 0.7;
-        }
-
-        /* Abstract Tech Background Grid */
         .bg-tech-pattern {
             background-size: 50px 50px;
-            background-image: 
-                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
             mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
             -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #030712; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1f2937; 
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #3b82f6; 
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0, 240, 255, 0.6); }
 
-        /* Swiper Customization */
-        .swiper-pagination-bullet {
-            background: rgba(255,255,255,0.5);
-        }
-        .swiper-pagination-bullet-active {
-            background: #00f0ff;
-            box-shadow: 0 0 10px #00f0ff;
-        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
         
+        /* Admin specific bg spots */
+        .bg-gradient-spot { position: absolute; border-radius: 50%; filter: blur(120px); z-index: -1; opacity: 0.15; pointer-events: none; }
+        .spot-cyan { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #00f0ff; animation: blob 15s infinite alternate; }
+        .spot-purple { bottom: 10%; right: -10%; width: 45vw; height: 45vw; background: #8b5cf6; animation: blob 12s infinite alternate-reverse; }
+
         /* Lightbox styling */
-        #lightbox {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(5px);
-            align-items: center;
-            justify-content: center;
-        }
+        #lightbox { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
         #lightbox.active { display: flex; }
     </style>
 </head>
-<body class="antialiased selection:bg-primary selection:text-dark">
+<body class="min-h-screen flex flex-col relative antialiased selection:bg-primary selection:text-dark">
+
+    <!-- Toast Notification System -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 z-[999999] transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none">
+        <div class="glass-panel px-6 py-3 rounded-full flex items-center gap-3 shadow-2xl border-white/10 bg-dark/95">
+            <i id="toast-icon" class="ph-fill ph-info text-primary text-xl"></i>
+            <span id="toast-message" class="text-sm font-medium tracking-wide">Notification</span>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation / Prompt Modal -->
+    <div id="custom-modal" class="fixed inset-0 bg-darker/90 backdrop-blur-md z-[200000] hidden flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="glass-panel w-full max-w-sm rounded-3xl p-6 flex flex-col items-center border-primary/30 relative shadow-[0_0_40px_rgba(0,240,255,0.15)] transform scale-95 transition-transform" id="custom-modal-box">
+            <div class="w-16 h-16 rounded-full bg-primary/20 text-primary flex items-center justify-center text-3xl mb-4 shadow-inner border border-primary/30">
+                <i id="custom-modal-icon" class="ph-fill ph-question"></i>
+            </div>
+            <h3 id="custom-modal-title" class="text-xl font-bold text-white mb-2 text-center font-display">Confirm</h3>
+            <p id="custom-modal-message" class="text-sm text-slate-300 mb-6 text-center leading-relaxed">Are you sure?</p>
+            
+            <input type="text" id="custom-modal-input" class="hidden glass-input w-full rounded-xl px-4 py-3 text-sm mb-6 text-center focus:border-primary" placeholder="Enter value...">
+            
+            <div class="flex gap-3 w-full">
+                <button id="custom-modal-cancel" class="w-1/2 py-3 rounded-xl border border-white/10 hover:bg-white/5 text-slate-300 font-medium transition-colors text-sm">Cancel</button>
+                <button id="custom-modal-confirm" class="w-1/2 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary hover:from-primary/80 hover:to-secondary/80 text-dark font-bold shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all active:scale-95 text-sm">Confirm</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
-        <div class="absolute inset-0 bg-dark/80 backdrop-blur-md border-b border-white/10"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)]">
-                        <i class="ph ph-cpu text-2xl text-white"></i>
-                    </div>
-                    <span class="font-display font-bold text-xl tracking-wider">
-                        THE <span class="text-gradient">COMPUTER</span> POINT
-                    </span>
-                </div>
-
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center space-x-8 font-medium text-sm text-gray-300">
-                    <a href="#home" class="hover:text-primary transition-colors">Home</a>
-                    <a href="#about" class="hover:text-primary transition-colors">About</a>
-                    <a href="#ai-advisor" class="text-primary hover:text-white transition-colors flex items-center gap-1"><i class="ph-fill ph-sparkle"></i> AI Advisor</a>
-                    <a href="#courses" class="hover:text-primary transition-colors">Courses</a>
-                    <a href="#facilities" class="hover:text-primary transition-colors">Facilities</a>
-                    <a href="#gallery" class="hover:text-primary transition-colors">Gallery</a>
-                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-white/5 border border-primary/50 text-primary hover:bg-primary hover:text-dark hover:shadow-[0_0_15px_rgba(0,240,255,0.5)] transition-all duration-300">
-                        Contact Us
-                    </a>
-                </div>
-
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-                        <i class="ph ph-list text-3xl"></i>
-                    </button>
-                </div>
+    <header class="fixed top-0 w-full px-4 md:px-8 py-4 flex justify-between items-center z-50 glass-panel border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="flex items-center gap-3 group cursor-pointer w-1/4" onclick="window.scrollTo(0,0)">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform">
+                <i class="ph ph-cpu text-2xl text-white"></i>
             </div>
+            <h1 class="text-xl md:text-2xl font-display font-bold tracking-tight text-white hidden lg:block shrink-0">TCP</h1>
         </div>
-
-        <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-dark/95 backdrop-blur-xl border-b border-white/10">
-            <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col items-center">
-                <a href="#home" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary w-full text-center">Home</a>
-                <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary w-full text-center">About</a>
-                <a href="#ai-advisor" class="block px-3 py-3 text-base font-medium text-primary hover:text-white w-full text-center flex items-center justify-center gap-2"><i class="ph-fill ph-sparkle"></i> AI Advisor</a>
-                <a href="#courses" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary w-full text-center">Courses</a>
-                <a href="#facilities" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary w-full text-center">Facilities</a>
-                <a href="#gallery" class="block px-3 py-3 text-base font-medium text-gray-300 hover:text-primary w-full text-center">Gallery</a>
-                <a href="#contact" class="block px-3 py-3 mt-4 text-base font-medium text-dark bg-primary rounded-md w-full text-center">Contact Us</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
-        <!-- Background Elements -->
-        <div class="absolute inset-0 bg-tech-pattern z-0"></div>
         
-        <!-- Glowing Orbs -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob z-0"></div>
-        <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-accent/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000 z-0"></div>
-        <div class="absolute bottom-1/4 left-1/2 w-96 h-96 bg-secondary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-4000 z-0"></div>
+        <nav class="hidden md:flex items-center justify-center flex-1 gap-8">
+            <a href="#home" class="text-sm font-medium text-slate-300 hover:text-primary transition-all hover:-translate-y-0.5">Home</a>
+            <a href="#about" class="text-sm font-medium text-slate-300 hover:text-primary transition-all hover:-translate-y-0.5">About</a>
+            <a href="#courses" class="text-sm font-medium text-slate-300 hover:text-primary transition-all hover:-translate-y-0.5">Courses</a>
+            <a href="#gallery" class="text-sm font-medium text-slate-300 hover:text-primary transition-all hover:-translate-y-0.5">Gallery</a>
+        </nav>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-            <div data-aos="fade-down" data-aos-duration="1000" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8">
-                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                <span class="text-sm font-medium text-gray-300">Est. 1997 | ISO 9001:2015 Certified</span>
-            </div>
-            
-            <h1 data-aos="zoom-in" data-aos-duration="1200" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-tight">
-                Master the Future of <br/>
-                <span class="text-gradient-purple">Technology</span>
-            </h1>
-            
-            <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" class="max-w-2xl text-lg md:text-xl text-gray-400 mb-10">
-                Pioneer in technical education and vocational training. Empowering youth with modern skills to become financially independent in the digital era.
-            </p>
-            
-            <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" class="flex flex-col sm:flex-row gap-4 w-full justify-center">
-                <a href="#courses" class="btn-glow relative inline-flex items-center justify-center px-8 py-4 text-base font-bold text-dark bg-primary rounded-lg hover:bg-white transition-colors">
-                    Explore Courses
-                    <i class="ph ph-arrow-right ml-2 text-xl"></i>
-                </a>
-                <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 backdrop-blur-sm transition-colors">
-                    <i class="ph ph-play-circle mr-2 text-xl text-primary"></i>
-                    Student Enquiry
-                </a>
-            </div>
-
-            <!-- Floating Dashboard Element to show modernity -->
-            <div data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600" class="mt-20 w-full max-w-5xl relative animate-float">
-                <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent z-10"></div>
-                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Modern Tech Education" class="w-full h-[400px] object-cover rounded-t-2xl border-t border-l border-r border-white/10 opacity-60 mix-blend-luminosity">
-            </div>
+        <div class="flex items-center justify-end gap-4 w-1/4">
+            <a href="#contact" class="hidden md:inline-flex px-5 py-2 rounded-full bg-white/5 border border-primary/50 text-primary hover:bg-primary hover:text-dark hover:shadow-[0_0_15px_rgba(0,240,255,0.5)] transition-all duration-300 font-medium text-sm">
+                Contact Us
+            </a>
+            <!-- Admin Lock trigger hidden but accessible -->
+            <button onclick="app.openAdminLogin()" class="p-2 text-slate-500 hover:text-primary transition-colors" title="Admin Portal">
+                <i class="ph-fill ph-lock-key text-xl"></i>
+            </button>
+            <button onclick="app.toggleMobileMenu()" class="md:hidden p-2 text-slate-300 hover:text-primary">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
         </div>
-    </section>
+    </header>
 
-    <!-- Stats Section -->
-    <section class="relative z-20 -mt-20 pb-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="glass-card rounded-2xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10 text-center">
-                <div data-aos="fade-up" data-aos-delay="100">
-                    <div class="text-4xl md:text-5xl font-display font-bold text-primary mb-2"><span class="counter" data-target="27">0</span>+</div>
-                    <div class="text-sm text-gray-400 font-medium uppercase tracking-wider">Years Experience</div>
-                </div>
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2"><span class="counter" data-target="17">0</span>+</div>
-                    <div class="text-sm text-gray-400 font-medium uppercase tracking-wider">Expert Faculties</div>
-                </div>
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <div class="text-4xl md:text-5xl font-display font-bold text-secondary mb-2"><span class="counter" data-target="1944">0</span>+</div>
-                    <div class="text-sm text-gray-400 font-medium uppercase tracking-wider">Students Strength</div>
-                </div>
-                <div data-aos="fade-up" data-aos-delay="400">
-                    <div class="text-4xl md:text-5xl font-display font-bold text-accent mb-2"><span class="counter" data-target="16">0</span>+</div>
-                    <div class="text-sm text-gray-400 font-medium uppercase tracking-wider">Courses Running</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-dark/95 backdrop-blur-xl z-40 hidden flex-col items-center justify-center gap-6 py-10 overflow-y-auto opacity-0 transition-opacity duration-300">
+        <button onclick="app.toggleMobileMenu()" class="absolute top-6 right-6 text-slate-300 hover:text-white text-3xl transition-transform hover:rotate-90"><i class="ph ph-x"></i></button>
+        <a href="#home" onclick="app.toggleMobileMenu()" class="text-2xl font-display font-bold text-white hover:text-primary transition-all hover:scale-110 mt-10">Home</a>
+        <a href="#about" onclick="app.toggleMobileMenu()" class="text-2xl font-display font-bold text-white hover:text-primary transition-all hover:scale-110">About</a>
+        <a href="#courses" onclick="app.toggleMobileMenu()" class="text-2xl font-display font-bold text-white hover:text-primary transition-all hover:scale-110">Courses</a>
+        <a href="#gallery" onclick="app.toggleMobileMenu()" class="text-2xl font-display font-bold text-white hover:text-primary transition-all hover:scale-110">Gallery</a>
+        <a href="#contact" onclick="app.toggleMobileMenu()" class="text-2xl font-display font-bold text-primary hover:text-white transition-all hover:scale-110 mb-10">Contact Us</a>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="py-24 relative overflow-hidden">
-        <div class="absolute right-0 top-0 w-1/3 h-full bg-primary/5 filter blur-[150px] pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-                <!-- Left: Content -->
-                <div data-aos="fade-right">
-                    <h2 class="text-primary font-semibold tracking-wider uppercase text-sm mb-3">About The Institute</h2>
-                    <h3 class="font-display text-4xl md:text-5xl font-bold mb-6">Pioneering Technical Education Since <span class="text-gradient">1997</span></h3>
-                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">
-                        The Computer Point (TCP) is a pioneer in technical education and vocational training in India. "Forced-marched" into existence on 25th December 1997, we have been imparting quality education and helping unemployed youth become financially independent.
-                    </p>
-                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
-                        Armed with the best faculty, modern updated training equipment, and cutting-edge technology, TCP is an ISO 9001:2015 certified Institute and an Authorized Felicitation Centre of NIELIT, Govt of India.
-                    </p>
-                    
-                    <div class="grid sm:grid-cols-2 gap-6">
-                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-primary">
-                            <i class="ph ph-target text-3xl text-primary mb-3"></i>
-                            <h4 class="text-xl font-bold mb-2">Our Mission</h4>
-                            <p class="text-sm text-gray-400">To bridge the digital divide by providing industry-relevant technical skills to everyone.</p>
-                        </div>
-                        <div class="glass-card p-5 rounded-xl border-l-4 border-l-secondary">
-                            <i class="ph ph-eye text-3xl text-secondary mb-3"></i>
-                            <h4 class="text-xl font-bold mb-2">Our Vision</h4>
-                            <p class="text-sm text-gray-400">To be the leading tech-education platform shaping the next generation of IT professionals.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Right: Visual -->
-                <div data-aos="fade-left" class="relative">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-primary to-accent rounded-3xl transform rotate-3 opacity-20 blur-xl"></div>
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Students learning" class="relative z-10 rounded-3xl border border-white/10 shadow-2xl">
-                    
-                    <!-- Floating Badge -->
-                    <div class="absolute -bottom-6 -left-6 z-20 glass-card p-4 rounded-xl flex items-center gap-4 animate-float">
-                        <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center border border-primary/30">
-                            <i class="ph ph-certificate text-2xl text-primary"></i>
-                        </div>
-                        <div>
-                            <div class="text-sm text-gray-400">Certification By</div>
-                            <div class="font-bold text-white">Govt. of India</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Career Advisor -->
-    <section id="ai-advisor" class="py-24 relative overflow-hidden bg-gradient-to-b from-dark to-darker border-t border-white/5">
-        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-3xl bg-primary/5 filter blur-[150px] pointer-events-none rounded-full"></div>
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-10" data-aos="fade-up">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4">
-                    <i class="ph-fill ph-sparkle"></i> Powered by Gemini AI
-                </div>
-                <h3 class="font-display text-4xl md:text-5xl font-bold mb-4">Discover Your <span class="text-gradient">Perfect Path</span></h3>
-                <p class="text-gray-400 text-lg">Not sure which course is right for you? Tell our AI Career Advisor about your interests, hobbies, or dream job, and we'll recommend the best fit!</p>
-            </div>
-
-            <div class="glass-card p-6 md:p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="100">
-                <div class="flex flex-col gap-4">
-                    <textarea id="ai-user-input" rows="3" class="w-full bg-dark/50 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none" placeholder="E.g., I love playing video games and I'm curious about how they are built, or I want to help my dad with his business accounts..."></textarea>
-                    <button id="ai-submit-btn" class="self-end btn-glow inline-flex items-center justify-center px-8 py-3 text-sm font-bold text-dark bg-primary rounded-xl hover:bg-white transition-colors">
-                        ✨ Find My Course
-                    </button>
-                </div>
-
-                <!-- Result Container -->
-                <div id="ai-result-container" class="hidden mt-6 pt-6 border-t border-white/10">
-                    <div id="ai-loading" class="hidden flex items-center justify-center gap-3 text-primary py-4">
-                        <i class="ph ph-spinner-gap animate-spin text-3xl"></i>
-                        <span class="font-medium text-lg">Our AI is analyzing your interests...</span>
-                    </div>
-                    <div id="ai-result-content" class="hidden text-gray-300 leading-relaxed text-lg">
-                        <!-- Content goes here -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Courses Section -->
-    <section id="courses" class="py-24 bg-gray-900/50 relative border-y border-white/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-                <h2 class="text-primary font-semibold tracking-wider uppercase text-sm mb-3">Programs</h2>
-                <h3 class="font-display text-4xl md:text-5xl font-bold mb-6">Popular <span class="text-gradient">Courses</span></h3>
-                <p class="text-gray-400 text-lg">Industry-aligned curriculums designed to make you job-ready. From basic computing to advanced programming and accounting.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Course 1 -->
-                <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="h-48 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ADCAP" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute top-4 right-4 z-20 bg-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/10">12 Months</div>
-                    </div>
-                    <div class="p-6">
-                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 border border-primary/20">
-                            <i class="ph ph-desktop text-xl text-primary"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold mb-2">ADCAP</h4>
-                        <p class="text-gray-400 text-sm mb-6">Advanced Diploma in Computer Application and Programming. Comprehensive IT foundation.</p>
-                        <a href="#" class="inline-flex items-center text-primary font-medium hover:text-white transition-colors">
-                            Read More <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Course 2 -->
-                <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="h-48 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tally ERP" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute top-4 right-4 z-20 bg-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/10">6 Months</div>
-                    </div>
-                    <div class="p-6">
-                        <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center mb-4 border border-secondary/20">
-                            <i class="ph ph-calculator text-xl text-secondary"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold mb-2">TALLY ERP9</h4>
-                        <p class="text-gray-400 text-sm mb-6">Master accounting with Tally ERP9 including comprehensive GST practical training.</p>
-                        <a href="#" class="inline-flex items-center text-secondary font-medium hover:text-white transition-colors">
-                            Read More <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Course 3 -->
-                <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="h-48 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hardware" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                        <div class="absolute top-4 right-4 z-20 bg-dark/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold border border-white/10">6 Months</div>
-                    </div>
-                    <div class="p-6">
-                        <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4 border border-accent/20">
-                            <i class="ph ph-cpu text-xl text-accent"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold mb-2">AHDT</h4>
-                        <p class="text-gray-400 text-sm mb-6">Advanced Hardware Technician. Networking, troubleshooting, and system assembly.</p>
-                        <a href="#" class="inline-flex items-center text-accent font-medium hover:text-white transition-colors">
-                            Read More <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <!-- Course 4 -->
-                <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="400">
-                    <div class="h-48 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Web Dev" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4 border border-primary/20">
-                            <i class="ph ph-code text-xl text-primary"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold mb-2">Web Development</h4>
-                        <p class="text-gray-400 text-sm mb-6">Learn HTML, CSS, JavaScript and modern frameworks to build responsive websites.</p>
-                        <a href="#" class="inline-flex items-center text-primary font-medium hover:text-white transition-colors">
-                            Read More <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Course 5 -->
-                <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="500">
-                    <div class="h-48 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1561736778-92e52a7769ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="DTP" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center mb-4 border border-secondary/20">
-                            <i class="ph ph-pen-nib text-xl text-secondary"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold mb-2">ADTP</h4>
-                        <p class="text-gray-400 text-sm mb-6">Advanced Desktop Publishing. Master Photoshop, CorelDraw, and graphic design tools.</p>
-                        <a href="#" class="inline-flex items-center text-secondary font-medium hover:text-white transition-colors">
-                            Read More <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Course 6 -->
-                <div class="glass-card rounded-2xl overflow-hidden group" data-aos="fade-up" data-aos-delay="600">
-                    <div class="h-48 overflow-hidden relative">
-                        <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kids Course" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
-                    </div>
-                    <div class="p-6">
-                        <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-4 border border-accent/20">
-                            <i class="ph ph-student text-xl text-accent"></i>
-                        </div>
-                        <h4 class="text-2xl font-bold mb-2">KIDS+</h4>
-                        <p class="text-gray-400 text-sm mb-6">Computer courses based on school syllabus. Building strong foundations early.</p>
-                        <a href="#" class="inline-flex items-center text-accent font-medium hover:text-white transition-colors">
-                            Read More <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-center mt-12">
-                <a href="#" class="inline-flex items-center justify-center px-6 py-3 border border-white/20 rounded-lg text-white hover:bg-white/10 transition-colors">
-                    View All 16 Courses
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Us / Features -->
-    <section class="py-24 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
-                <h3 class="font-display text-4xl font-bold mb-6">Why Choose <span class="text-gradient">TCP?</span></h3>
-                <p class="text-gray-400 text-lg">We don't just teach software; we build careers. Here is what sets our training apart.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="glass-card p-6 rounded-2xl text-center hover:border-primary/50" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-primary/20 to-transparent flex items-center justify-center mb-4 border border-primary/30">
-                        <i class="ph ph-chalkboard-teacher text-3xl text-primary"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Expert Faculty</h4>
-                    <p class="text-sm text-gray-400">Learn from industry veterans with years of practical experience.</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center hover:border-secondary/50" data-aos="fade-up" data-aos-delay="200">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-secondary/20 to-transparent flex items-center justify-center mb-4 border border-secondary/30">
-                        <i class="ph ph-laptop text-3xl text-secondary"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Practical Training</h4>
-                    <p class="text-sm text-gray-400">100% hands-on sessions in modern labs, not just theory.</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center hover:border-accent/50" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-accent/20 to-transparent flex items-center justify-center mb-4 border border-accent/30">
-                        <i class="ph ph-currency-inr text-3xl text-accent"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Affordable Fees</h4>
-                    <p class="text-sm text-gray-400">Premium tech education priced reasonably for all backgrounds.</p>
-                </div>
-
-                <div class="glass-card p-6 rounded-2xl text-center hover:border-primary/50" data-aos="fade-up" data-aos-delay="400">
-                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-primary/20 to-transparent flex items-center justify-center mb-4 border border-primary/30">
-                        <i class="ph ph-seal-check text-3xl text-primary"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Recognized Cert</h4>
-                    <p class="text-sm text-gray-400">Certificates that carry weight in the job market (ISO/NIELIT).</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Facilities / Environment -->
-    <section id="facilities" class="py-24 bg-darker relative border-t border-white/5">
-        <div class="absolute left-0 top-1/2 w-96 h-96 bg-secondary/10 rounded-full mix-blend-screen filter blur-[100px] pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div data-aos="fade-right" class="order-2 lg:order-1 relative">
-                    <div class="grid grid-cols-2 gap-4">
-                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="rounded-2xl border border-white/10 mt-8" alt="Lab 1">
-                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="rounded-2xl border border-white/10" alt="Lab 2">
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-darker via-transparent to-transparent"></div>
-                </div>
-                
-                <div data-aos="fade-left" class="order-1 lg:order-2">
-                    <h2 class="text-primary font-semibold tracking-wider uppercase text-sm mb-3">Infrastructure</h2>
-                    <h3 class="font-display text-4xl font-bold mb-6">Meet The Modern <span class="text-gradient">System</span></h3>
-                    <p class="text-gray-400 text-lg mb-8">
-                        Our labs are equipped with modern systems highlighting a multi-environment, multi-user networked architecture to all terminals, ensuring an industry-standard learning experience.
-                    </p>
-                    
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <i class="ph-fill ph-check-circle text-primary text-2xl mr-3 mt-1"></i>
-                            <div>
-                                <h4 class="text-white font-bold">High-Speed Connectivity</h4>
-                                <p class="text-sm text-gray-400">Uninterrupted internet facilities for research and online tools.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="ph-fill ph-check-circle text-secondary text-2xl mr-3 mt-1"></i>
-                            <div>
-                                <h4 class="text-white font-bold">Updated Software Hub</h4>
-                                <p class="text-sm text-gray-400">Access to latest versions of IDEs, Design tools, and ERP systems.</p>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="ph-fill ph-check-circle text-accent text-2xl mr-3 mt-1"></i>
-                            <div>
-                                <h4 class="text-white font-bold">Individual Guidance</h4>
-                                <p class="text-sm text-gray-400">1:1 machine ratio ensuring dedicated practical time for every student.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="py-24 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12" data-aos="fade-up">
-                <h3 class="font-display text-4xl font-bold mb-4">Institute <span class="text-gradient">Gallery</span></h3>
-                <p class="text-gray-400">Glimpses of life at The Computer Point</p>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer md:col-span-2 md:row-span-2 group" onclick="openLightbox(this.querySelector('img').src)" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Classroom" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Student" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Computer" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)" data-aos="zoom-in" data-aos-delay="400">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Discussion" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
-                </div>
-                <div class="glass-card rounded-xl overflow-hidden cursor-pointer group" onclick="openLightbox(this.querySelector('img').src)" data-aos="zoom-in" data-aos-delay="500">
-                    <img src="https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coding" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80 group-hover:opacity-100">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials Slider -->
-    <section class="py-24 bg-gray-900/30 border-y border-white/5 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h3 class="font-display text-4xl font-bold mb-4">Student <span class="text-gradient">Success Stories</span></h3>
-            </div>
-
-            <!-- Swiper -->
-            <div class="swiper testimonialSwiper" data-aos="fade-up" data-aos-delay="200">
-                <div class="swiper-wrapper pb-12">
-                    <!-- Card 1 -->
-                    <div class="swiper-slide">
-                        <div class="glass-card p-8 rounded-2xl h-full relative">
-                            <i class="ph-fill ph-quotes text-4xl text-white/10 absolute top-6 right-6"></i>
-                            <p class="text-gray-300 italic mb-6">"The practical training for Tally ERP was exactly what I needed to secure my job. The faculties are extremely helpful and the lab environment is perfect."</p>
-                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
-                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center font-bold text-dark">R</div>
-                                <div>
-                                    <h5 class="font-bold text-white">Rahul Debnath</h5>
-                                    <p class="text-xs text-primary">Tally ERP Batch</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Card 2 -->
-                    <div class="swiper-slide">
-                        <div class="glass-card p-8 rounded-2xl h-full relative">
-                            <i class="ph-fill ph-quotes text-4xl text-white/10 absolute top-6 right-6"></i>
-                            <p class="text-gray-300 italic mb-6">"Completed my ADCAP course here. The curriculum is very updated, and learning HTML/CSS gave me a great start in web development."</p>
-                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
-                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-secondary to-accent flex items-center justify-center font-bold text-white">S</div>
-                                <div>
-                                    <h5 class="font-bold text-white">Sneha Roy</h5>
-                                    <p class="text-xs text-secondary">ADCAP Batch</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Card 3 -->
-                    <div class="swiper-slide">
-                        <div class="glass-card p-8 rounded-2xl h-full relative">
-                            <i class="ph-fill ph-quotes text-4xl text-white/10 absolute top-6 right-6"></i>
-                            <p class="text-gray-300 italic mb-6">"The hardware troubleshooting sessions are very detailed. I now run my own small repair shop thanks to the skills gained at TCP."</p>
-                            <div class="flex items-center gap-4 border-t border-white/10 pt-6">
-                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-accent to-primary flex items-center justify-center font-bold text-white">A</div>
-                                <div>
-                                    <h5 class="font-bold text-white">Arup Saha</h5>
-                                    <p class="text-xs text-accent">AHDT Batch</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-pagination"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact & Footer Section -->
-    <section id="contact" class="pt-24 bg-dark relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-            <div class="grid lg:grid-cols-2 gap-16">
-                
-                <!-- Contact Info -->
-                <div data-aos="fade-right">
-                    <h2 class="font-display text-4xl font-bold mb-6">Get In <span class="text-gradient">Touch</span></h2>
-                    <p class="text-gray-400 mb-10">Ready to start your tech journey? Contact us for admissions, course details, or any other inquiries.</p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-4 p-4 glass-card rounded-xl">
-                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                                <i class="ph ph-map-pin text-2xl text-primary"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white mb-1">Regional Office</h4>
-                                <p class="text-sm text-gray-400">Durga Chowmohani, Krishna Nagar, Progati school Road, Agartala, Tripura West.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 glass-card rounded-xl">
-                            <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center shrink-0">
-                                <i class="ph ph-buildings text-2xl text-secondary"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white mb-1">Head Office</h4>
-                                <p class="text-sm text-gray-400">Rohini, Sector - 15, New Delhi.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start gap-4 p-4 glass-card rounded-xl">
-                            <div class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                                <i class="ph ph-envelope-simple text-2xl text-accent"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-white mb-1">Email & Phone</h4>
-                                <p class="text-sm text-gray-400">tcpointagt@gmail.com</p>
-                                <p class="text-sm text-primary font-medium mt-1">(+91) 9436129960</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Form -->
-                <div data-aos="fade-left">
-                    <div class="glass-card p-8 rounded-2xl relative overflow-hidden">
-                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-accent"></div>
-                        <h3 class="text-2xl font-bold mb-6">Send a Message</h3>
-                        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Form submitted! (Simulation)');">
-                            <div>
-                                <input type="text" placeholder="Your Name" class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
-                            </div>
-                            <div class="grid grid-cols-2 gap-4">
-                                <input type="email" placeholder="Email Address" class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
-                                <input type="tel" placeholder="Phone Number" class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
-                            </div>
-                            <div>
-                                <select class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors appearance-none">
-                                    <option value="" disabled selected>Select Course Interested In</option>
-                                    <option value="adcap">ADCAP</option>
-                                    <option value="tally">Tally ERP</option>
-                                    <option value="hardware">AHDT</option>
-                                    <option value="web">Web Development</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div>
-                                <textarea rows="4" placeholder="Your Message" class="w-full bg-darker/50 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"></textarea>
-                            </div>
-                            <button type="submit" class="w-full btn-glow bg-primary text-dark font-bold py-3 rounded-lg hover:bg-white transition-colors">
-                                Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer class="border-t border-white/10 bg-darker pt-16 pb-8">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-                    <!-- Brand -->
-                    <div class="col-span-1 lg:col-span-1">
-                        <div class="flex items-center gap-2 mb-4">
-                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                                <i class="ph ph-cpu text-lg text-white"></i>
-                            </div>
-                            <span class="font-display font-bold text-lg tracking-wider">TCP</span>
-                        </div>
-                        <p class="text-gray-400 text-sm mb-6">A pioneer in technical education and vocational training in India. Empowering students since 1997.</p>
-                        <div class="flex space-x-4">
-                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-colors border border-white/10"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
-                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-colors border border-white/10"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
-                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-colors border border-white/10"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
-                            <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-colors border border-white/10"><i class="ph-fill ph-youtube-logo text-xl"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Quick Links -->
-                    <div>
-                        <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Quick Links</h4>
-                        <ul class="space-y-2 text-sm text-gray-400">
-                            <li><a href="#home" class="hover:text-primary transition-colors">Home</a></li>
-                            <li><a href="#about" class="hover:text-primary transition-colors">About Us</a></li>
-                            <li><a href="#courses" class="hover:text-primary transition-colors">Courses</a></li>
-                            <li><a href="#" class="hover:text-primary transition-colors">Student Results</a></li>
-                            <li><a href="#gallery" class="hover:text-primary transition-colors">Gallery</a></li>
-                            <li><a href="#contact" class="hover:text-primary transition-colors">Contact</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Top Courses -->
-                    <div>
-                        <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Top Courses</h4>
-                        <ul class="space-y-2 text-sm text-gray-400">
-                            <li><a href="#" class="hover:text-primary transition-colors">ADCAP</a></li>
-                            <li><a href="#" class="hover:text-primary transition-colors">Tally ERP9</a></li>
-                            <li><a href="#" class="hover:text-primary transition-colors">Hardware Technician</a></li>
-                            <li><a href="#" class="hover:text-primary transition-colors">Web Development</a></li>
-                            <li><a href="#" class="hover:text-primary transition-colors">ADTP</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- ISO Stamp -->
-                    <div>
-                        <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Certification</h4>
-                        <div class="glass-card p-4 rounded-xl border border-white/10 text-center">
-                            <i class="ph ph-certificate text-4xl text-primary mb-2"></i>
-                            <p class="text-sm text-white font-bold">ISO 9001:2015</p>
-                            <p class="text-xs text-gray-400 mt-1">Certified Institute</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p class="text-gray-500 text-sm text-center md:text-left">
-                        Copyright &copy; 1997-2026, The Computer Point. All rights reserved.
-                    </p>
-                    <p class="text-gray-500 text-sm flex items-center gap-1">
-                         Designed with <i class="ph-fill ph-heart text-red-500"></i> by Rajdeep Singh — built with assistance from Gemini AI
-                    </p>
-                </div>
-            </div>
-        </footer>
-    </section>
+    <!-- Main Content Container (Rendered by JS) -->
+    <main id="app-content" class="flex-grow flex flex-col pt-20">
+        <!-- Dynamic Content Injected Here -->
+    </main>
 
     <!-- Lightbox Element -->
     <div id="lightbox" onclick="closeLightbox()">
@@ -838,184 +212,1070 @@
         <button class="absolute top-4 right-4 text-white text-4xl hover:text-primary"><i class="ph ph-x"></i></button>
     </div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    
-    <script>
-        // Initialize AOS animations
-        AOS.init({
-            once: true,
-            offset: 50,
-            duration: 800,
-            easing: 'ease-out-cubic',
-        });
-
-        // Initialize Swiper for Testimonials
-        var swiper = new Swiper(".testimonialSwiper", {
-            slidesPerView: 1,
-            spaceBetween: 30,
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            breakpoints: {
-                768: { slidesPerView: 2 },
-                1024: { slidesPerView: 3 },
-            },
-            autoplay: {
-                delay: 4000,
-                disableOnInteraction: false,
-            }
-        });
-
-        // Mobile Menu Toggle
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="login-modal" class="fixed inset-0 bg-dark/95 backdrop-blur-xl z-[99999] hidden flex-col items-center justify-center p-4 overflow-hidden transition-opacity duration-300 opacity-0">
+        <i class="ph ph-shield-check absolute top-[15%] left-[10%] text-primary/10 text-8xl animate-floatSlow"></i>
+        <i class="ph ph-lock-key absolute bottom-[20%] right-[10%] text-accent/10 text-8xl animate-[floatSlow_10s_ease-in-out_infinite_reverse]"></i>
         
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+        <div class="glass-panel w-full max-w-sm rounded-[2rem] p-8 flex flex-col items-center border-primary/30 relative z-10 shadow-[0_0_50px_rgba(0,240,255,0.15)] animate-modal-enter">
+            <button onclick="app.closeAdminLogin()" class="absolute top-5 right-5 text-slate-500 hover:text-white transition-colors"><i class="ph ph-x text-xl"></i></button>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 text-primary flex items-center justify-center text-4xl mb-6 shadow-inner border border-primary/30 relative overflow-hidden group">
+                <i class="ph-fill ph-user-gear relative z-10 group-hover:scale-110 transition-transform"></i>
+            </div>
+            <h3 class="text-2xl font-display font-bold text-white mb-1">Admin Portal</h3>
+            <p class="text-[10px] text-primary mb-8 tracking-[0.2em] uppercase font-bold">Secure Access</p>
+            
+            <div class="w-full relative mb-4">
+                <i class="ph-fill ph-user absolute left-4 top-1/2 -translate-y-1/2 text-primary/80 text-lg"></i>
+                <input type="text" id="login-user" placeholder="Username" class="glass-input w-full rounded-xl pl-12 pr-4 py-3.5 text-sm transition-all focus:pl-10">
+            </div>
+            <div class="w-full relative mb-8">
+                <i class="ph-fill ph-lock absolute left-4 top-1/2 -translate-y-1/2 text-primary/80 text-lg"></i>
+                <input type="password" id="login-pass" placeholder="Password" class="glass-input w-full rounded-xl pl-12 pr-4 py-3.5 text-sm transition-all focus:pl-10">
+            </div>
+            <button onclick="app.handleLogin()" class="btn-glow w-full py-4 rounded-xl bg-primary text-dark font-bold tracking-wide transition-all active:scale-95 shadow-[0_10px_20px_rgba(0,240,255,0.3)] flex justify-center items-center gap-2 hover:bg-white">
+                Access Dashboard <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </div>
 
-        // Close mobile menu on link click
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
+    <!-- ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard" class="fixed inset-0 bg-adminBg z-[100000] hidden flex-col transition-opacity overflow-hidden backdrop-blur-xl duration-300 opacity-0">
+        <!-- Background Decor -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+            <div class="bg-gradient-spot spot-cyan"></div>
+            <div class="bg-gradient-spot spot-purple"></div>
+        </div>
 
-        // Navbar blur effect on scroll
-        window.addEventListener('scroll', () => {
-            const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                nav.classList.add('shadow-lg');
-            } else {
-                nav.classList.remove('shadow-lg');
-            }
-        });
-
-        // Animated Number Counters
-        const counters = document.querySelectorAll('.counter');
-        const speed = 200; // Lower is faster
-
-        const animateCounters = () => {
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                const inc = target / speed;
-
-                if (count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(animateCounters, 20);
-                } else {
-                    counter.innerText = target;
-                }
-            });
-        }
-
-        // Trigger counters when scrolled into view
-        const statsSection = document.querySelector('.counter').closest('section');
-        const observer = new IntersectionObserver((entries) => {
-            if(entries[0].isIntersecting) {
-                animateCounters();
-                observer.disconnect();
-            }
-        }, { threshold: 0.5 });
+        <!-- Top Header -->
+        <div class="w-full bg-darker/90 border-b border-white/10 p-4 px-6 flex justify-between items-center z-20 shrink-0 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+            <h2 class="text-xl font-display font-bold text-white flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/30">
+                    <i class="ph-fill ph-sliders"></i>
+                </div> 
+                TCP Admin CMS
+            </h2>
+            <button onclick="app.logoutAdmin()" class="text-sm bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 font-medium"><i class="ph-bold ph-sign-out text-lg"></i> Exit</button>
+        </div>
         
-        if(statsSection) observer.observe(statsSection);
-
-        // Lightbox functionality
-        function openLightbox(src) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox').classList.add('active');
-            document.body.style.overflow = 'hidden'; // prevent background scrolling
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        // --- GEMINI AI INTEGRATION ---
-        const apiKey = "";
-
-        async function fetchWithExponentialBackoff(url, options, maxRetries = 5) {
-            const delays = [1000, 2000, 4000, 8000, 16000];
-            for (let i = 0; i < maxRetries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return await response.json();
-                } catch (error) {
-                    if (i === maxRetries - 1) throw error;
-                    await new Promise(resolve => setTimeout(resolve, delays[i]));
-                }
-            }
-        }
-
-        document.getElementById('ai-submit-btn')?.addEventListener('click', async () => {
-            const inputField = document.getElementById('ai-user-input');
-            const submitBtn = document.getElementById('ai-submit-btn');
-            const resultContainer = document.getElementById('ai-result-container');
-            const loadingIndicator = document.getElementById('ai-loading');
-            const resultContent = document.getElementById('ai-result-content');
-
-            const userInput = inputField.value.trim();
-            if (!userInput) return;
-
-            // UI Updates for loading state
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            resultContainer.classList.remove('hidden');
-            loadingIndicator.classList.remove('hidden');
-            resultContent.classList.add('hidden');
-            resultContent.innerHTML = '';
-
-            try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-                const systemPrompt = "You are an expert career counselor for an IT institute called 'The Computer Point'. Based on the user's input, recommend ONE of these courses: ADCAP (Computer Application & Programming), TALLY ERP9 (Accounting), AHDT (Advanced Hardware Technician), Web Development, ADTP (Desktop Publishing/Design), or KIDS+ (School syllabus). Explain why it's a perfect fit in 2 to 3 engaging sentences. Be highly encouraging. Format with a bold title (using HTML <strong> tags) of the course, followed by a line break <br><br>, then the explanation. Do not use markdown format like **, just pure HTML.";
-
-                const payload = {
-                    contents: [{ parts: [{ text: userInput }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] }
-                };
-
-                const data = await fetchWithExponentialBackoff(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const aiResponse = data.candidates?.[0]?.content?.parts?.[0]?.text || "Oops, our AI advisor is currently taking a break. Please try again later!";
+        <!-- Dashboard Grid Content -->
+        <div class="flex-grow overflow-y-auto p-4 md:p-8 custom-scrollbar relative z-10">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 pb-32">
                 
-                // Format and display response
-                resultContent.innerHTML = `
-                    <div class="p-6 bg-primary/10 border border-primary/20 rounded-2xl shadow-[0_0_20px_rgba(0,240,255,0.1)]">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 border border-primary/40">
-                                <i class="ph-fill ph-sparkle text-primary text-xl"></i>
-                            </div>
-                            <div class="text-white text-base md:text-lg">
-                                ${aiResponse}
+                <!-- 1. Hero & Stats -->
+                <div class="glass-panel p-6 md:p-8 rounded-3xl flex flex-col gap-5">
+                    <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-house"></i> Hero & Statistics</h3>
+                    
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">ESTD Tag</label>
+                    <input type="text" id="ad-estd" class="glass-input w-full rounded-xl px-4 py-3 text-sm" placeholder="Est. 1997 | ISO 9001:2015 Certified">
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Title Part 1</label>
+                            <input type="text" id="ad-title1" class="glass-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Title Part 2 (Gradient)</label>
+                            <input type="text" id="ad-title2" class="glass-input w-full rounded-xl px-4 py-3 text-sm">
+                        </div>
+                    </div>
+
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Hero Description</label>
+                    <textarea id="ad-hero-desc" rows="3" class="glass-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+                    
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Hero Background Image URL</label>
+                    <input type="text" id="ad-hero-img" class="glass-input w-full rounded-xl px-4 py-3 text-sm">
+
+                    <h4 class="text-white font-bold mt-4 border-t border-white/10 pt-4"><i class="ph-fill ph-chart-bar text-primary mr-1"></i> Statistics Counters</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 bg-black/40 p-3 rounded-xl border border-white/5">
+                        <div><label class="text-[10px] text-slate-500 block mb-1 uppercase text-center">Years</label><input type="number" id="ad-stat-yrs" class="glass-input w-full rounded-lg px-2 py-2 text-center text-sm font-bold text-primary"></div>
+                        <div><label class="text-[10px] text-slate-500 block mb-1 uppercase text-center">Faculties</label><input type="number" id="ad-stat-fac" class="glass-input w-full rounded-lg px-2 py-2 text-center text-sm font-bold text-primary"></div>
+                        <div><label class="text-[10px] text-slate-500 block mb-1 uppercase text-center">Students</label><input type="number" id="ad-stat-stu" class="glass-input w-full rounded-lg px-2 py-2 text-center text-sm font-bold text-primary"></div>
+                        <div><label class="text-[10px] text-slate-500 block mb-1 uppercase text-center">Courses</label><input type="number" id="ad-stat-crs" class="glass-input w-full rounded-lg px-2 py-2 text-center text-sm font-bold text-primary"></div>
+                    </div>
+                </div>
+
+                <!-- 2. About & Mission -->
+                <div class="glass-panel p-6 md:p-8 rounded-3xl flex flex-col gap-5">
+                    <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-info"></i> About Institute</h3>
+                    
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Main Title</label>
+                    <input type="text" id="ad-abt-title" class="glass-input w-full rounded-xl px-4 py-3 text-sm">
+                    
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Paragraph 1</label>
+                    <textarea id="ad-abt-d1" rows="3" class="glass-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+                    
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">Paragraph 2</label>
+                    <textarea id="ad-abt-d2" rows="2" class="glass-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+                    
+                    <label class="text-xs text-slate-400 font-bold uppercase tracking-wider">About Image URL</label>
+                    <input type="text" id="ad-abt-img" class="glass-input w-full rounded-xl px-4 py-3 text-sm">
+
+                    <div class="grid grid-cols-2 gap-4 mt-2">
+                        <div class="bg-black/30 p-3 rounded-xl border border-white/5">
+                            <label class="text-[10px] text-primary uppercase tracking-wider block mb-1 font-bold"><i class="ph-fill ph-target"></i> Mission Title</label>
+                            <input type="text" id="ad-mis-t" class="glass-input w-full rounded-lg px-2 py-1.5 mb-2 text-sm">
+                            <label class="text-[10px] text-slate-400 uppercase tracking-wider block mb-1">Mission Desc</label>
+                            <textarea id="ad-mis-d" rows="3" class="glass-input w-full rounded-lg px-2 py-1.5 text-sm resize-none"></textarea>
+                        </div>
+                        <div class="bg-black/30 p-3 rounded-xl border border-white/5">
+                            <label class="text-[10px] text-secondary uppercase tracking-wider block mb-1 font-bold"><i class="ph-fill ph-eye"></i> Vision Title</label>
+                            <input type="text" id="ad-vis-t" class="glass-input w-full rounded-lg px-2 py-1.5 mb-2 text-sm">
+                            <label class="text-[10px] text-slate-400 uppercase tracking-wider block mb-1">Vision Desc</label>
+                            <textarea id="ad-vis-d" rows="3" class="glass-input w-full rounded-lg px-2 py-1.5 text-sm resize-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Why Choose & Infrastructure -->
+                <div class="glass-panel p-6 md:p-8 rounded-3xl flex flex-col gap-5 lg:col-span-2">
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <!-- Why Choose -->
+                        <div>
+                            <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-star"></i> Why Choose TCP</h3>
+                            <div class="space-y-3 mt-4">
+                                <input type="text" id="ad-why-t" placeholder="Section Title" class="glass-input w-full rounded-xl px-4 py-2 text-sm font-bold">
+                                <textarea id="ad-why-d" rows="2" placeholder="Section Description" class="glass-input w-full rounded-xl px-4 py-2 text-sm resize-none"></textarea>
+
+                                <div class="grid grid-cols-2 gap-2 mt-4">
+                                    <div class="bg-black/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-colors"><input type="text" id="ad-wf1-t" placeholder="Feature 1 Title" class="glass-input w-full mb-2 text-sm rounded-md font-medium text-white"><textarea id="ad-wf1-d" placeholder="Description" rows="2" class="glass-input w-full text-xs text-slate-400 rounded-md resize-none"></textarea></div>
+                                    <div class="bg-black/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-colors"><input type="text" id="ad-wf2-t" placeholder="Feature 2 Title" class="glass-input w-full mb-2 text-sm rounded-md font-medium text-white"><textarea id="ad-wf2-d" placeholder="Description" rows="2" class="glass-input w-full text-xs text-slate-400 rounded-md resize-none"></textarea></div>
+                                    <div class="bg-black/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-colors"><input type="text" id="ad-wf3-t" placeholder="Feature 3 Title" class="glass-input w-full mb-2 text-sm rounded-md font-medium text-white"><textarea id="ad-wf3-d" placeholder="Description" rows="2" class="glass-input w-full text-xs text-slate-400 rounded-md resize-none"></textarea></div>
+                                    <div class="bg-black/30 p-3 rounded-xl border border-white/5 hover:border-primary/30 transition-colors"><input type="text" id="ad-wf4-t" placeholder="Feature 4 Title" class="glass-input w-full mb-2 text-sm rounded-md font-medium text-white"><textarea id="ad-wf4-d" placeholder="Description" rows="2" class="glass-input w-full text-xs text-slate-400 rounded-md resize-none"></textarea></div>
+                                </div>
                             </div>
                         </div>
-                    </div>`;
 
-            } catch (error) {
-                console.error("AI Error:", error);
-                resultContent.innerHTML = `<div class="p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-center font-medium">Connection to AI failed. Please try again.</div>`;
-            } finally {
-                // Restore UI
-                loadingIndicator.classList.add('hidden');
-                resultContent.classList.remove('hidden');
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        <!-- Infrastructure -->
+                        <div>
+                            <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-buildings"></i> Infrastructure</h3>
+                            <div class="space-y-3 mt-4">
+                                <input type="text" id="ad-inf-t" placeholder="Section Title" class="glass-input w-full rounded-xl px-4 py-2 text-sm font-bold">
+                                <textarea id="ad-inf-d" rows="2" placeholder="Section Description" class="glass-input w-full rounded-xl px-4 py-2 text-sm resize-none"></textarea>
+                                
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" id="ad-inf-i1" placeholder="Image 1 URL" class="glass-input w-full rounded-xl px-4 py-2 text-sm text-primary">
+                                    <input type="text" id="ad-inf-i2" placeholder="Image 2 URL" class="glass-input w-full rounded-xl px-4 py-2 text-sm text-secondary">
+                                </div>
+
+                                <div class="space-y-2 mt-4">
+                                    <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 flex gap-2 items-center"><i class="ph-fill ph-check-circle text-primary"></i><input type="text" id="ad-if1-t" placeholder="Point 1 Title" class="glass-input w-1/3 text-sm rounded px-2"><input type="text" id="ad-if1-d" placeholder="Description" class="glass-input w-2/3 text-xs text-slate-400 rounded px-2"></div>
+                                    <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 flex gap-2 items-center"><i class="ph-fill ph-check-circle text-primary"></i><input type="text" id="ad-if2-t" placeholder="Point 2 Title" class="glass-input w-1/3 text-sm rounded px-2"><input type="text" id="ad-if2-d" placeholder="Description" class="glass-input w-2/3 text-xs text-slate-400 rounded px-2"></div>
+                                    <div class="bg-black/30 p-2.5 rounded-xl border border-white/5 flex gap-2 items-center"><i class="ph-fill ph-check-circle text-primary"></i><input type="text" id="ad-if3-t" placeholder="Point 3 Title" class="glass-input w-1/3 text-sm rounded px-2"><input type="text" id="ad-if3-d" placeholder="Description" class="glass-input w-2/3 text-xs text-slate-400 rounded px-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Contact & Footer Settings -->
+                <div class="glass-panel p-6 md:p-8 rounded-3xl flex flex-col gap-5">
+                    <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-phone"></i> Contact & Footer</h3>
+                    
+                    <div class="bg-primary/10 border border-primary/30 shadow-[0_0_15px_rgba(0,240,255,0.1)] rounded-xl p-4 flex flex-col gap-2">
+                        <label class="text-xs text-primary font-bold uppercase tracking-wider flex items-center gap-1"><i class="ph-fill ph-whatsapp-logo text-base"></i> WhatsApp Number</label>
+                        <input type="text" id="ad-cnt-wa" class="glass-input w-full rounded-lg px-3 py-2 text-sm font-mono text-white focus:border-green-400" placeholder="e.g. 919436129960">
+                        <p class="text-[10px] text-slate-400">Used for receiving student enquiries automatically formatted.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mt-2">
+                        <div><label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Display Phone</label><input type="text" id="ad-cnt-ph" class="glass-input w-full rounded-xl px-3 py-2 text-sm"></div>
+                        <div><label class="text-[10px] text-slate-400 font-bold uppercase block mb-1">Email Address</label><input type="text" id="ad-cnt-em" class="glass-input w-full rounded-xl px-3 py-2 text-sm"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="text-[10px] text-slate-400 font-bold uppercase mb-1 block">Regional Office</label><textarea id="ad-cnt-reg" rows="2" class="glass-input w-full rounded-xl px-3 py-2 text-sm resize-none"></textarea></div>
+                        <div><label class="text-[10px] text-slate-400 font-bold uppercase mb-1 block">Head Office</label><textarea id="ad-cnt-hq" rows="2" class="glass-input w-full rounded-xl px-3 py-2 text-sm resize-none"></textarea></div>
+                    </div>
+
+                    <label class="text-xs text-slate-400 font-bold uppercase mt-4 border-t border-white/10 pt-4">Footer Details</label>
+                    <textarea id="ad-ft-desc" rows="2" class="glass-input w-full rounded-xl px-3 py-2 text-sm resize-none" placeholder="Footer Description"></textarea>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" id="ad-ft-iso" placeholder="ISO Text (e.g. ISO 9001:2015)" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                        <input type="text" id="ad-ft-copy" placeholder="Copyright Text" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+                        <div class="relative"><i class="ph-fill ph-facebook-logo absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"></i><input type="text" id="ad-ft-fb" placeholder="Facebook URL" class="glass-input w-full rounded-lg pl-8 pr-2 py-2 text-xs"></div>
+                        <div class="relative"><i class="ph-fill ph-instagram-logo absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"></i><input type="text" id="ad-ft-ig" placeholder="Instagram URL" class="glass-input w-full rounded-lg pl-8 pr-2 py-2 text-xs"></div>
+                        <div class="relative"><i class="ph-fill ph-twitter-logo absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"></i><input type="text" id="ad-ft-tw" placeholder="Twitter URL" class="glass-input w-full rounded-lg pl-8 pr-2 py-2 text-xs"></div>
+                        <div class="relative"><i class="ph-fill ph-youtube-logo absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"></i><input type="text" id="ad-ft-yt" placeholder="YouTube URL" class="glass-input w-full rounded-lg pl-8 pr-2 py-2 text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- 5. Courses Management -->
+                <div class="glass-panel p-6 md:p-8 rounded-3xl flex flex-col gap-4">
+                    <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-books"></i> Course Management</h3>
+                    
+                    <!-- Inline Add Form -->
+                    <div class="grid grid-cols-2 gap-3 bg-black/40 p-4 rounded-xl border border-white/10">
+                        <input type="text" id="ad-c-name" placeholder="Course Name" class="glass-input w-full rounded-lg px-3 py-2 text-sm">
+                        <input type="text" id="ad-c-dur" placeholder="Duration (e.g. 6 Months)" class="glass-input w-full rounded-lg px-3 py-2 text-sm">
+                        <textarea id="ad-c-desc" placeholder="Short Description" rows="2" class="glass-input w-full rounded-lg px-3 py-2 text-sm col-span-2 resize-none"></textarea>
+                        <div class="col-span-2 flex gap-2">
+                            <input type="text" id="ad-c-img" placeholder="Course Image URL" class="glass-input flex-grow rounded-lg px-3 py-2 text-sm">
+                            <input type="text" id="ad-c-icon" placeholder="Icon (e.g. ph-desktop)" class="glass-input w-1/3 rounded-lg px-3 py-2 text-sm font-mono" value="ph-desktop">
+                        </div>
+                        <button onclick="app.addCourse()" class="rounded-lg bg-primary hover:bg-white text-dark font-bold transition-colors col-span-2 py-2 text-sm flex items-center justify-center gap-1 shadow-[0_0_15px_rgba(0,240,255,0.3)]"><i class="ph-bold ph-plus"></i> Add Course to Catalog</button>
+                    </div>
+                    
+                    <h4 class="text-xs text-slate-400 mt-2 uppercase tracking-wider">Current Courses</h4>
+                    <div id="ad-courses-list" class="flex flex-col gap-2 max-h-64 overflow-y-auto custom-scrollbar border border-white/5 rounded-xl p-2 bg-black/20 pr-3">
+                        <!-- Admin courses list injected here -->
+                    </div>
+                </div>
+
+                <!-- 6. Gallery & Testimonials -->
+                <div class="glass-panel p-6 md:p-8 rounded-3xl flex flex-col gap-5 lg:col-span-2">
+                    <div class="grid md:grid-cols-2 gap-10">
+                        
+                        <!-- Gallery Manage -->
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-image"></i> Institute Gallery</h3>
+                            
+                            <div class="flex gap-2">
+                                <input type="text" id="ad-g-url" placeholder="New Image URL" class="glass-input flex-grow rounded-lg px-3 py-2 text-sm">
+                                <button onclick="app.addGalleryImg()" class="bg-primary hover:bg-white text-dark font-bold px-4 py-2 rounded-lg transition-colors text-sm whitespace-nowrap"><i class="ph-bold ph-plus"></i> Add</button>
+                            </div>
+                            
+                            <div id="ad-gallery-list" class="grid grid-cols-1 gap-2 max-h-60 overflow-y-auto custom-scrollbar pr-2 mt-2 bg-black/20 border border-white/5 rounded-xl p-2">
+                                <!-- Gallery items injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Testimonials Manage -->
+                        <div class="flex flex-col gap-4">
+                            <h3 class="text-primary font-bold border-b border-white/10 pb-3 flex items-center gap-2 text-lg"><i class="ph-fill ph-users"></i> Success Stories</h3>
+                            
+                            <div class="grid grid-cols-2 gap-2 bg-black/40 p-3 rounded-xl border border-white/10">
+                                <input type="text" id="ad-t-name" placeholder="Student Name" class="glass-input rounded-lg px-3 py-2 text-sm">
+                                <input type="text" id="ad-t-course" placeholder="Course Done" class="glass-input rounded-lg px-3 py-2 text-sm">
+                                <textarea id="ad-t-comment" placeholder="Review / Comment" rows="2" class="glass-input rounded-lg px-3 py-2 text-sm col-span-2 resize-none"></textarea>
+                                <button onclick="app.addTestimonial()" class="bg-primary hover:bg-white text-dark font-bold py-2 rounded-lg transition-colors text-sm col-span-2 shadow-[0_0_15px_rgba(0,240,255,0.2)]"><i class="ph-bold ph-plus"></i> Add Story</button>
+                            </div>
+                            
+                            <div id="ad-testi-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto custom-scrollbar pr-2 mt-2 bg-black/20 border border-white/5 rounded-xl p-2">
+                                <!-- Testimonials items injected here -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Sticky Publish Bar -->
+        <div class="absolute bottom-0 left-0 w-full p-5 bg-darker/90 backdrop-blur-xl border-t border-white/10 flex justify-center z-30 shadow-[0_-10px_30px_rgba(0,0,0,0.8)]">
+             <button onclick="app.saveAndPublish()" class="btn-glow bg-primary hover:bg-white text-dark font-bold py-3.5 px-16 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 text-lg shadow-[0_0_30px_rgba(0,240,255,0.5)]">
+                 <i class="ph-bold ph-floppy-disk text-2xl"></i> Publish All Changes to Live Site
+             </button>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+    <!-- Application Logic -->
+    <script>
+        // --- 1. DEFAULT DATABASE ---
+        const DEFAULT_DB = {
+            hero: {
+                estd: "Est. 1997 | ISO 9001:2015 Certified",
+                title1: "Master the Future of",
+                title2: "Technology",
+                desc: "Pioneer in technical education and vocational training. Empowering youth with modern skills to become financially independent in the digital era.",
+                heroImg: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
+            },
+            stats: { yrs: "27", fac: "17", stu: "1944", crs: "16" },
+            about: {
+                title: "Pioneering Technical Education Since 1997",
+                desc1: "The Computer Point (TCP) is a pioneer in technical education and vocational training in India. 'Forced-marched' into existence on 25th December 1997, we have been imparting quality education and helping unemployed youth become financially independent.",
+                desc2: "Armed with the best faculty, modern updated training equipment, and cutting-edge technology, TCP is an ISO 9001:2015 certified Institute and an Authorized Felicitation Centre of NIELIT, Govt of India.",
+                img: "https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                misT: "Our Mission", misD: "To bridge the digital divide by providing industry-relevant technical skills to everyone.",
+                visT: "Our Vision", visD: "To be the leading tech-education platform shaping the next generation of IT professionals."
+            },
+            coursesHeader: { title: "Popular Courses", desc: "Industry-aligned curriculums designed to make you job-ready. From basic computing to advanced programming and accounting." },
+            courses: [
+                { id: "c1", title: "ADCAP", desc: "Advanced Diploma in Computer Application and Programming. Comprehensive IT foundation.", duration: "12 Months", img: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", icon: "ph-desktop" },
+                { id: "c2", title: "TALLY ERP9", desc: "Master accounting with Tally ERP9 including comprehensive GST practical training.", duration: "6 Months", img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", icon: "ph-calculator" },
+                { id: "c3", title: "AHDT", desc: "Advanced Hardware Technician. Networking, troubleshooting, and system assembly.", duration: "6 Months", img: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", icon: "ph-cpu" },
+                { id: "c4", title: "Web Development", desc: "Learn HTML, CSS, JavaScript and modern frameworks to build responsive websites.", duration: "6 Months", img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", icon: "ph-code" }
+            ],
+            whyChoose: {
+                title: "Why Choose TCP?", desc: "We don't just teach software; we build careers. Here is what sets our training apart.",
+                f1t: "Expert Faculty", f1d: "Learn from industry veterans with years of practical experience.",
+                f2t: "Practical Training", f2d: "100% hands-on sessions in modern labs, not just theory.",
+                f3t: "Affordable Fees", f3d: "Premium tech education priced reasonably for all backgrounds.",
+                f4t: "Recognized Cert", f4d: "Certificates that carry weight in the job market (ISO/NIELIT)."
+            },
+            infrastructure: {
+                title: "Meet The Modern System", desc: "Our labs are equipped with modern systems highlighting a multi-environment, multi-user networked architecture to all terminals.",
+                img1: "https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                img2: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                f1t: "High-Speed Connectivity", f1d: "Uninterrupted internet facilities for research and online tools.",
+                f2t: "Updated Software Hub", f2d: "Access to latest versions of IDEs, Design tools, and ERP systems.",
+                f3t: "Individual Guidance", f3d: "1:1 machine ratio ensuring dedicated practical time for every student."
+            },
+            gallery: [
+                "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+                "https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                "https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            ],
+            testimonials: [
+                { id: "t1", name: "Rahul Debnath", course: "Tally ERP", comment: "The practical training for Tally ERP was exactly what I needed to secure my job.", initial: "R", col1: "primary", col2: "secondary" },
+                { id: "t2", name: "Sneha Roy", course: "ADCAP", comment: "Completed my ADCAP course here. The curriculum is very updated.", initial: "S", col1: "secondary", col2: "accent" },
+                { id: "t3", name: "Arup Saha", course: "Hardware", comment: "The hardware troubleshooting sessions are very detailed.", initial: "A", col1: "accent", col2: "primary" }
+            ],
+            contact: {
+                whatsapp: "919436129960", displayPhone: "(+91) 9436129960", email: "tcpointagt@gmail.com",
+                regional: "Durga Chowmohani, Krishna Nagar, Progati school Road, Agartala, Tripura West.",
+                hq: "Rohini, Sector - 15, New Delhi."
+            },
+            footer: {
+                desc: "A pioneer in technical education and vocational training in India. Empowering students since 1997.",
+                copy: "Copyright © 1997-2026, The Computer Point. All rights reserved.", iso: "ISO 9001:2015",
+                fb: "#", ig: "#", tw: "#", yt: "#"
             }
-        });
+        };
+
+        const app = {
+            data: JSON.parse(localStorage.getItem('tcp_admin_data')) || DEFAULT_DB,
+            mySwiper: null,
+
+            init() {
+                this.renderSite();
+                
+                // Navbar scroll effect
+                window.addEventListener('scroll', () => {
+                    const nav = document.getElementById('navbar');
+                    if (window.scrollY > 50) nav.classList.add('shadow-lg', 'bg-dark/95');
+                    else nav.classList.remove('shadow-lg', 'bg-dark/95');
+                });
+            },
+
+            // --- 2. RENDER MAIN SITE ---
+            renderSite() {
+                const d = this.data;
+                const main = document.getElementById('app-content');
+                
+                main.innerHTML = `
+                    <!-- Hero -->
+                    <section id="home" class="relative min-h-[90vh] flex items-center justify-center py-20 overflow-hidden">
+                        <div class="absolute inset-0 bg-tech-pattern z-0"></div>
+                        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob z-0"></div>
+                        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob animation-delay-2000 z-0"></div>
+
+                        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+                            <div data-aos="fade-down" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 shadow-[0_0_15px_rgba(0,240,255,0.1)] hover:scale-105 transition-transform cursor-default">
+                                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                                <span class="text-sm font-medium text-gray-300 tracking-wide">${this.esc(d.hero.estd)}</span>
+                            </div>
+                            
+                            <h1 data-aos="zoom-in" class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-tight">
+                                ${this.esc(d.hero.title1)} <br/>
+                                <span class="text-gradient-purple">${this.esc(d.hero.title2)}</span>
+                            </h1>
+                            
+                            <p data-aos="fade-up" class="max-w-2xl text-lg md:text-xl text-gray-400 mb-10 leading-relaxed">${this.esc(d.hero.desc)}</p>
+                            
+                            <div data-aos="fade-up" class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+                                <a href="#courses" class="btn-glow px-8 py-4 text-base font-bold text-dark bg-primary rounded-xl hover:bg-white transition-all active:scale-95 flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(0,240,255,0.3)]">
+                                    Explore Courses <i class="ph-bold ph-arrow-right text-xl"></i>
+                                </a>
+                                <a href="#contact" class="px-8 py-4 text-base font-bold text-white bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 backdrop-blur-sm transition-all active:scale-95 flex items-center justify-center gap-2">
+                                    <i class="ph-fill ph-play-circle text-xl text-primary"></i> Student Enquiry
+                                </a>
+                            </div>
+                            
+                            <div data-aos="fade-up" data-aos-delay="200" class="mt-20 w-full max-w-5xl relative animate-float">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#030712] via-transparent to-transparent z-10"></div>
+                                <img src="${d.hero.heroImg}" alt="Tech Education" class="w-full h-[300px] md:h-[450px] object-cover rounded-t-[2rem] border-t border-l border-r border-white/10 opacity-70 mix-blend-luminosity shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stats -->
+                    <section class="relative z-20 -mt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                        <div class="glass-panel rounded-3xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-white/10 text-center relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-accent"></div>
+                            <div><div class="text-4xl md:text-5xl font-display font-bold text-primary mb-2"><span class="counter" data-target="${d.stats.yrs}">0</span>+</div><div class="text-xs md:text-sm text-gray-400 font-bold uppercase tracking-wider">Years Exp</div></div>
+                            <div><div class="text-4xl md:text-5xl font-display font-bold text-white mb-2"><span class="counter" data-target="${d.stats.fac}">0</span>+</div><div class="text-xs md:text-sm text-gray-400 font-bold uppercase tracking-wider">Faculties</div></div>
+                            <div><div class="text-4xl md:text-5xl font-display font-bold text-secondary mb-2"><span class="counter" data-target="${d.stats.stu}">0</span>+</div><div class="text-xs md:text-sm text-gray-400 font-bold uppercase tracking-wider">Students</div></div>
+                            <div><div class="text-4xl md:text-5xl font-display font-bold text-accent mb-2"><span class="counter" data-target="${d.stats.crs}">0</span>+</div><div class="text-xs md:text-sm text-gray-400 font-bold uppercase tracking-wider">Courses</div></div>
+                        </div>
+                    </section>
+
+                    <!-- About -->
+                    <section id="about" class="py-24 relative overflow-hidden">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                                <div data-aos="fade-right">
+                                    <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">About The Institute</h2>
+                                    <h3 class="font-display text-4xl md:text-5xl font-bold mb-6">${this.highlight(d.about.title)}</h3>
+                                    <p class="text-gray-400 text-lg mb-6 leading-relaxed">${this.esc(d.about.desc1)}</p>
+                                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">${this.esc(d.about.desc2)}</p>
+                                    <div class="grid sm:grid-cols-2 gap-6">
+                                        <div class="glass-card p-6 rounded-2xl border-l-4 border-l-primary">
+                                            <i class="ph-fill ph-target text-3xl text-primary mb-3"></i>
+                                            <h4 class="text-xl font-bold mb-2 text-white">${this.esc(d.about.misT)}</h4>
+                                            <p class="text-sm text-gray-400">${this.esc(d.about.misD)}</p>
+                                        </div>
+                                        <div class="glass-card p-6 rounded-2xl border-l-4 border-l-secondary">
+                                            <i class="ph-fill ph-eye text-3xl text-secondary mb-3"></i>
+                                            <h4 class="text-xl font-bold mb-2 text-white">${this.esc(d.about.visT)}</h4>
+                                            <p class="text-sm text-gray-400">${this.esc(d.about.visD)}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div data-aos="fade-left" class="relative">
+                                    <div class="absolute inset-0 bg-gradient-to-tr from-primary to-accent rounded-[3rem] transform rotate-3 opacity-20 blur-xl"></div>
+                                    <img src="${d.about.img}" class="relative z-10 rounded-[3rem] border border-white/10 shadow-2xl w-full object-cover">
+                                    <div class="absolute -bottom-8 -left-8 z-20 glass-panel p-5 rounded-2xl flex items-center gap-4 animate-float">
+                                        <div class="w-14 h-14 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30"><i class="ph-fill ph-certificate text-3xl text-primary"></i></div>
+                                        <div><div class="text-sm text-gray-400 font-medium">Certification By</div><div class="font-bold text-white text-lg">Govt. of India</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Courses -->
+                    <section id="courses" class="py-24 bg-gray-900/30 relative border-y border-white/5">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                                <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">Programs</h2>
+                                <h3 class="font-display text-4xl md:text-5xl font-bold mb-6">${this.highlight(d.coursesHeader.title)}</h3>
+                                <p class="text-gray-400 text-lg">${this.esc(d.coursesHeader.desc)}</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                ${d.courses.map((c, i) => `
+                                    <div class="glass-card rounded-[2rem] overflow-hidden group" data-aos="fade-up" data-aos-delay="${(i % 3) * 100}">
+                                        <div class="h-56 overflow-hidden relative">
+                                            <div class="absolute inset-0 bg-dark/40 group-hover:bg-transparent transition-colors z-10"></div>
+                                            <img src="${c.img}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                                            <div class="absolute top-4 right-4 z-20 bg-dark/80 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold border border-white/10 text-primary">${this.esc(c.duration)}</div>
+                                        </div>
+                                        <div class="p-8 relative z-10 -mt-6 bg-gradient-to-t from-transparent to-transparent">
+                                            <div class="w-12 h-12 rounded-xl bg-dark/90 backdrop-blur-md flex items-center justify-center mb-4 border border-white/10 shadow-lg shadow-black group-hover:border-primary/50 transition-colors group-hover:text-primary">
+                                                <i class="${c.icon || 'ph-desktop'} text-2xl text-white group-hover:text-primary transition-colors"></i>
+                                            </div>
+                                            <h4 class="text-2xl font-bold mb-3 text-white">${this.esc(c.title)}</h4>
+                                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">${this.esc(c.desc)}</p>
+                                            <a href="#contact" class="inline-flex items-center text-primary font-bold hover:text-white transition-colors group/link">
+                                                Enquire Now <i class="ph-bold ph-arrow-right ml-2 transform group-hover/link:translate-x-1 transition-transform"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Why Choose & Infra -->
+                    <section class="py-24 relative overflow-hidden">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                                <h3 class="font-display text-4xl font-bold mb-6">${this.highlight(d.whyChoose.title)}</h3>
+                                <p class="text-gray-400 text-lg">${this.esc(d.whyChoose.desc)}</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+                                ${[1,2,3,4].map(n => `
+                                    <div class="glass-card p-8 rounded-[2rem] text-center hover:border-primary/50 group" data-aos="fade-up" data-aos-delay="${n*100}">
+                                        <div class="w-16 h-16 mx-auto rounded-full bg-white/5 flex items-center justify-center mb-6 border border-white/10 group-hover:bg-primary/20 group-hover:border-primary/50 transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                                            <i class="ph-fill ${n==1?'ph-chalkboard-teacher':n==2?'ph-laptop':n==3?'ph-currency-inr':'ph-seal-check'} text-3xl text-white group-hover:text-primary transition-colors"></i>
+                                        </div>
+                                        <h4 class="text-xl font-bold mb-3 text-white">${this.esc(d.whyChoose[`f${n}t`])}</h4>
+                                        <p class="text-sm text-gray-400">${this.esc(d.whyChoose[`f${n}d`])}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div class="grid lg:grid-cols-2 gap-16 items-center" id="facilities">
+                                <div data-aos="fade-right" class="order-2 lg:order-1 relative">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <img src="${d.infrastructure.img1}" class="rounded-[2rem] border border-white/10 mt-12 w-full object-cover h-72 shadow-2xl">
+                                        <img src="${d.infrastructure.img2}" class="rounded-[2rem] border border-white/10 w-full object-cover h-72 shadow-2xl">
+                                    </div>
+                                </div>
+                                <div data-aos="fade-left" class="order-1 lg:order-2">
+                                    <h2 class="text-primary font-bold tracking-wider uppercase text-sm mb-3">Infrastructure</h2>
+                                    <h3 class="font-display text-4xl font-bold mb-6">${this.highlight(d.infrastructure.title)}</h3>
+                                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">${this.esc(d.infrastructure.desc)}</p>
+                                    <ul class="space-y-6">
+                                        ${[1,2,3].map(n => `
+                                            <li class="flex items-start glass-panel p-4 rounded-2xl hover:border-primary/30 transition-colors">
+                                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shrink-0 mr-4 border border-primary/30"><i class="ph-bold ph-check text-primary"></i></div>
+                                                <div>
+                                                    <h4 class="text-white font-bold text-lg mb-1">${this.esc(d.infrastructure[`f${n}t`])}</h4>
+                                                    <p class="text-sm text-gray-400">${this.esc(d.infrastructure[`f${n}d`])}</p>
+                                                </div>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Gallery -->
+                    <section id="gallery" class="py-24 bg-darker relative border-y border-white/5">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-12" data-aos="fade-up">
+                                <h3 class="font-display text-4xl font-bold mb-4">Institute <span class="text-gradient">Gallery</span></h3>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[250px]">
+                                ${d.gallery.map((img, i) => `
+                                    <div class="glass-card rounded-2xl overflow-hidden cursor-pointer ${i===0 ? 'md:col-span-2 md:row-span-2' : ''} group" onclick="openLightbox('${img}')" data-aos="zoom-in" data-aos-delay="${i*100}">
+                                        <img src="${img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Testimonials -->
+                    <section class="py-24 relative overflow-hidden">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-16" data-aos="fade-up">
+                                <h3 class="font-display text-4xl font-bold mb-4">Student <span class="text-gradient">Success Stories</span></h3>
+                            </div>
+                            <div class="swiper testimonialSwiper" data-aos="fade-up">
+                                <div class="swiper-wrapper pb-16">
+                                    ${d.testimonials.map(t => `
+                                        <div class="swiper-slide h-auto">
+                                            <div class="glass-card p-8 rounded-[2rem] h-full flex flex-col relative group hover:border-primary/30">
+                                                <i class="ph-fill ph-quotes text-6xl text-white/5 absolute top-6 right-6 group-hover:text-primary/10 transition-colors"></i>
+                                                <p class="text-gray-300 italic mb-8 flex-grow leading-relaxed text-lg">"${this.esc(t.comment)}"</p>
+                                                <div class="flex items-center gap-4 mt-auto">
+                                                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-${t.col1} to-${t.col2} flex items-center justify-center font-bold text-dark text-xl shadow-lg border-2 border-white/10">${this.esc(t.initial)}</div>
+                                                    <div>
+                                                        <h5 class="font-bold text-white text-lg">${this.esc(t.name)}</h5>
+                                                        <p class="text-sm text-primary font-medium">${this.esc(t.course)}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="swiper-pagination"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Contact & Footer -->
+                    <section id="contact" class="pt-24 bg-darker relative border-t border-white/5">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+                            <div class="grid lg:grid-cols-2 gap-16">
+                                <div data-aos="fade-right">
+                                    <h2 class="font-display text-4xl font-bold mb-6">Get In <span class="text-gradient">Touch</span></h2>
+                                    <p class="text-gray-400 mb-10 text-lg">Ready to start your tech journey? Contact us for admissions, course details, or inquiries.</p>
+                                    <div class="space-y-4">
+                                        <div class="flex items-start gap-5 p-6 glass-panel rounded-2xl hover:border-primary/30 transition-colors">
+                                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0 border border-primary/20"><i class="ph-fill ph-map-pin text-2xl text-primary"></i></div>
+                                            <div><h4 class="font-bold text-white mb-2 text-lg">Regional Office</h4><p class="text-sm text-gray-400 leading-relaxed">${this.esc(d.contact.regional)}</p></div>
+                                        </div>
+                                        <div class="flex items-start gap-5 p-6 glass-panel rounded-2xl hover:border-secondary/30 transition-colors">
+                                            <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center shrink-0 border border-secondary/20"><i class="ph-fill ph-buildings text-2xl text-secondary"></i></div>
+                                            <div><h4 class="font-bold text-white mb-2 text-lg">Head Office</h4><p class="text-sm text-gray-400 leading-relaxed">${this.esc(d.contact.hq)}</p></div>
+                                        </div>
+                                        <div class="flex items-start gap-5 p-6 glass-panel rounded-2xl hover:border-accent/30 transition-colors">
+                                            <div class="w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center shrink-0 border border-accent/20"><i class="ph-fill ph-envelope-simple text-2xl text-accent"></i></div>
+                                            <div><h4 class="font-bold text-white mb-2 text-lg">Contact Info</h4><p class="text-sm text-gray-400 mb-1">${this.esc(d.contact.email)}</p><p class="text-sm text-white font-bold tracking-wide">${this.esc(d.contact.displayPhone)}</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div data-aos="fade-left">
+                                    <div class="glass-card p-8 rounded-[2rem] relative overflow-hidden shadow-2xl shadow-primary/5 border border-white/10">
+                                        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary via-secondary to-accent"></div>
+                                        <h3 class="text-2xl font-bold mb-6 text-white">Send an Enquiry</h3>
+                                        <form onsubmit="app.submitContact(event)" class="space-y-5">
+                                            <input type="text" id="fc-name" placeholder="Your Full Name" class="glass-input w-full rounded-xl px-5 py-3.5 text-sm" required>
+                                            <div class="grid grid-cols-2 gap-5">
+                                                <input type="email" id="fc-email" placeholder="Email Address" class="glass-input w-full rounded-xl px-5 py-3.5 text-sm">
+                                                <input type="tel" id="fc-phone" placeholder="Phone Number" class="glass-input w-full rounded-xl px-5 py-3.5 text-sm" required>
+                                            </div>
+                                            <select id="fc-course" class="glass-input w-full rounded-xl px-5 py-3.5 text-sm text-gray-300 appearance-none bg-dark" required>
+                                                <option value="" disabled selected>Select Course Interested In</option>
+                                                ${d.courses.map(c => `<option value="${this.esc(c.title)}">${this.esc(c.title)}</option>`).join('')}
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <textarea id="fc-msg" rows="4" placeholder="Your Message" class="glass-input w-full rounded-xl px-5 py-3.5 text-sm resize-none" required></textarea>
+                                            <button type="submit" class="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold shadow-[0_0_20px_rgba(37,211,102,0.3)] transition-all active:scale-95 flex justify-center items-center gap-2 text-lg">
+                                                <i class="ph-bold ph-whatsapp-logo text-2xl"></i> Send via WhatsApp
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <footer class="border-t border-white/5 pt-16 pb-8 bg-dark relative overflow-hidden">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                                    <div>
+                                        <div class="flex items-center gap-3 mb-6">
+                                            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center"><i class="ph ph-cpu text-xl text-white"></i></div>
+                                            <span class="font-display font-bold text-xl text-white tracking-wider">TCP</span>
+                                        </div>
+                                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">${this.esc(d.footer.desc)}</p>
+                                        <div class="flex space-x-3">
+                                            <a href="${d.footer.fb}" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-all border border-white/10 hover:scale-110"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
+                                            <a href="${d.footer.tw}" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-all border border-white/10 hover:scale-110"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                                            <a href="${d.footer.ig}" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-all border border-white/10 hover:scale-110"><i class="ph-fill ph-instagram-logo text-xl"></i></a>
+                                            <a href="${d.footer.yt}" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-dark transition-all border border-white/10 hover:scale-110"><i class="ph-fill ph-youtube-logo text-xl"></i></a>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-2">Quick Links</h4>
+                                        <ul class="space-y-3 text-sm text-gray-400 font-medium">
+                                            <li><a href="#home" class="hover:text-primary transition-colors flex items-center gap-2"><i class="ph-bold ph-caret-right text-xs"></i> Home</a></li>
+                                            <li><a href="#about" class="hover:text-primary transition-colors flex items-center gap-2"><i class="ph-bold ph-caret-right text-xs"></i> About Us</a></li>
+                                            <li><a href="#courses" class="hover:text-primary transition-colors flex items-center gap-2"><i class="ph-bold ph-caret-right text-xs"></i> Courses</a></li>
+                                            <li><a href="#gallery" class="hover:text-primary transition-colors flex items-center gap-2"><i class="ph-bold ph-caret-right text-xs"></i> Gallery</a></li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-2">Top Courses</h4>
+                                        <ul class="space-y-3 text-sm text-gray-400 font-medium">
+                                            ${d.courses.slice(0, 4).map(c => `<li><a href="#courses" class="hover:text-primary transition-colors flex items-center gap-2"><i class="ph-bold ph-caret-right text-xs"></i> ${this.esc(c.title)}</a></li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-2">Certification</h4>
+                                        <a href="https://nielit.gov.in" target="_blank" class="block glass-panel p-5 rounded-2xl border border-white/10 text-center hover:border-primary/50 transition-colors group cursor-pointer shadow-lg">
+                                            <i class="ph-fill ph-certificate text-5xl text-primary mb-3 group-hover:scale-110 transition-transform"></i>
+                                            <p class="text-base text-white font-bold tracking-wide">${this.esc(d.footer.iso)}</p>
+                                            <p class="text-xs text-gray-400 mt-1 uppercase tracking-wider">Certified Institute</p>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                                    <p class="text-gray-500 text-sm text-center md:text-left">${this.esc(d.footer.copy)}</p>
+                                    <p class="text-gray-500 text-sm flex items-center gap-1.5 font-medium tracking-wide">
+                                        Designed with <i class="ph-fill ph-heart text-red-500 animate-pulse"></i> by <span class="text-primary hover:text-white transition-colors cursor-pointer">Rajdeep Singh</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </footer>
+                    </section>
+                `;
+
+                this.initLibraries();
+                this.runCounters();
+            },
+
+            esc(s) {
+                if(typeof s !== 'string') return s;
+                return s.replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t] || t));
+            },
+
+            highlight(s) {
+                if(!s) return '';
+                const w = s.split(' ');
+                if(w.length > 1) {
+                    const l = w.pop();
+                    return `${this.esc(w.join(' '))} <span class="text-gradient">${this.esc(l)}</span>`;
+                }
+                return this.esc(s);
+            },
+
+            initLibraries() {
+                if(this.mySwiper) this.mySwiper.destroy(true, true);
+                this.mySwiper = new Swiper(".testimonialSwiper", {
+                    slidesPerView: 1, spaceBetween: 30,
+                    pagination: { el: ".swiper-pagination", clickable: true },
+                    breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } },
+                    autoplay: { delay: 4000, disableOnInteraction: false }
+                });
+                setTimeout(() => { AOS.init({ once: true, offset: 50, duration: 800, easing: 'ease-out-cubic' }); AOS.refresh(); }, 100);
+            },
+
+            runCounters() {
+                const observer = new IntersectionObserver(entries => {
+                    if(entries[0].isIntersecting) {
+                        document.querySelectorAll('.counter').forEach(c => {
+                            const t = +c.getAttribute('data-target'); let cnt = 0; const inc = t / 40;
+                            const update = () => { if(cnt < t) { cnt += inc; c.innerText = Math.ceil(cnt); setTimeout(update, 25); } else c.innerText = t; };
+                            update();
+                        });
+                        observer.disconnect();
+                    }
+                }, { threshold: 0.5 });
+                const el = document.querySelector('.counter');
+                if(el) observer.observe(el.closest('section'));
+            },
+
+            toggleMobileMenu() {
+                const m = document.getElementById('mobile-menu');
+                if(m.classList.contains('hidden')) {
+                    m.classList.remove('hidden'); m.classList.add('flex');
+                    setTimeout(() => m.classList.remove('opacity-0'), 10);
+                } else {
+                    m.classList.add('opacity-0');
+                    setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 300);
+                }
+            },
+
+            submitContact(e) {
+                e.preventDefault();
+                const n = document.getElementById('fc-name').value;
+                const em = document.getElementById('fc-email').value;
+                const ph = document.getElementById('fc-phone').value;
+                const cr = document.getElementById('fc-course').value;
+                const msg = document.getElementById('fc-msg').value;
+                const txt = `*New Website Enquiry*\n\n*Name:* ${n}\n*Phone:* ${ph}\n*Email:* ${em || 'N/A'}\n*Interested in:* ${cr}\n\n*Message:*\n${msg}`;
+                window.open(`https://wa.me/${this.data.contact.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank');
+            },
+
+            showToast(msg, type = 'success') {
+                const t = document.getElementById('toast');
+                document.getElementById('toast-message').textContent = msg;
+                document.getElementById('toast-icon').className = type === 'success' ? 'ph-fill ph-check-circle text-primary text-xl' : 'ph-fill ph-warning-circle text-red-500 text-xl';
+                t.classList.replace('opacity-0', 'opacity-100'); t.classList.replace('translate-y-[-20px]', 'translate-y-0');
+                clearTimeout(this.toastTimeout);
+                this.toastTimeout = setTimeout(() => { t.classList.replace('opacity-100', 'opacity-0'); t.classList.replace('translate-y-0', 'translate-y-[-20px]'); }, 3000);
+            },
+
+            // --- 3. CUSTOM MODALS ---
+            customConfirm(title, message) {
+                return new Promise(resolve => {
+                    const modal = document.getElementById('custom-modal');
+                    const box = document.getElementById('custom-modal-box');
+                    const titleEl = document.getElementById('custom-modal-title');
+                    const msgEl = document.getElementById('custom-modal-message');
+                    const inputEl = document.getElementById('custom-modal-input');
+                    const btnCancel = document.getElementById('custom-modal-cancel');
+                    const btnConfirm = document.getElementById('custom-modal-confirm');
+                    const icon = document.getElementById('custom-modal-icon');
+
+                    titleEl.textContent = title;
+                    msgEl.textContent = message;
+                    inputEl.classList.add('hidden');
+                    icon.className = 'ph-fill ph-warning-circle text-yellow-500';
+                    
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    
+                    setTimeout(() => { modal.classList.remove('opacity-0'); box.classList.remove('scale-95'); }, 10);
+
+                    const cleanup = (result) => {
+                        modal.classList.add('opacity-0'); box.classList.add('scale-95');
+                        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+                        btnCancel.onclick = null; btnConfirm.onclick = null;
+                        resolve(result);
+                    };
+
+                    btnCancel.onclick = () => cleanup(false);
+                    btnConfirm.onclick = () => cleanup(true);
+                });
+            },
+
+            customPrompt(title, message, isPassword = false) {
+                return new Promise(resolve => {
+                    const modal = document.getElementById('custom-modal');
+                    const box = document.getElementById('custom-modal-box');
+                    const titleEl = document.getElementById('custom-modal-title');
+                    const msgEl = document.getElementById('custom-modal-message');
+                    const inputEl = document.getElementById('custom-modal-input');
+                    const btnCancel = document.getElementById('custom-modal-cancel');
+                    const btnConfirm = document.getElementById('custom-modal-confirm');
+                    const icon = document.getElementById('custom-modal-icon');
+
+                    titleEl.textContent = title;
+                    msgEl.textContent = message;
+                    inputEl.classList.remove('hidden');
+                    inputEl.type = isPassword ? 'password' : 'text';
+                    inputEl.value = '';
+                    icon.className = 'ph-fill ph-keyboard text-primary';
+                    
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    
+                    setTimeout(() => { 
+                        modal.classList.remove('opacity-0'); box.classList.remove('scale-95'); 
+                        inputEl.focus();
+                    }, 10);
+
+                    const cleanup = (result) => {
+                        modal.classList.add('opacity-0'); box.classList.add('scale-95');
+                        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+                        btnCancel.onclick = null; btnConfirm.onclick = null;
+                        resolve(result);
+                    };
+
+                    btnCancel.onclick = () => cleanup(null);
+                    btnConfirm.onclick = () => cleanup(inputEl.value.trim());
+                });
+            },
+
+            // --- 4. ADMIN SYSTEM ---
+            openAdminLogin() {
+                if(sessionStorage.getItem('tcp_admin')) return this.openAdminDashboard();
+                const m = document.getElementById('login-modal');
+                m.classList.remove('hidden'); m.classList.add('flex');
+                setTimeout(() => m.classList.remove('opacity-0'), 10);
+            },
+            closeAdminLogin() {
+                const m = document.getElementById('login-modal');
+                m.classList.add('opacity-0');
+                setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 400);
+            },
+            handleLogin() {
+                const u = document.getElementById('login-user').value;
+                const p = document.getElementById('login-pass').value;
+                if(u === 'thecomputerpoint' && p === 'tcplogin1997') {
+                    sessionStorage.setItem('tcp_admin', 'true');
+                    this.closeAdminLogin();
+                    document.getElementById('login-user').value = ''; document.getElementById('login-pass').value = '';
+                    this.showToast("Welcome Dhananjoy Bhattacharjee!", "success");
+                    setTimeout(() => this.openAdminDashboard(), 400);
+                } else this.showToast("Invalid Credentials", "error");
+            },
+            async logoutAdmin() {
+                const confirmed = await this.customConfirm("Logout", "Are you sure you want to exit the dashboard?");
+                if(confirmed) {
+                    sessionStorage.removeItem('tcp_admin');
+                    document.getElementById('admin-dashboard').classList.add('opacity-0');
+                    setTimeout(() => {
+                        document.getElementById('admin-dashboard').classList.add('hidden');
+                        document.getElementById('admin-dashboard').classList.remove('flex');
+                        document.body.style.overflow = 'auto';
+                    }, 400);
+                    this.showToast("Logged out successfully", "success");
+                }
+            },
+            openAdminDashboard() {
+                const d = this.data;
+                const m = document.getElementById('admin-dashboard');
+                m.classList.remove('hidden'); m.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => m.classList.remove('opacity-0'), 10);
+
+                // Populate Fields
+                document.getElementById('ad-estd').value = d.hero.estd;
+                document.getElementById('ad-title1').value = d.hero.title1;
+                document.getElementById('ad-title2').value = d.hero.title2;
+                document.getElementById('ad-hero-desc').value = d.hero.desc;
+                document.getElementById('ad-hero-img').value = d.hero.heroImg;
+
+                document.getElementById('ad-stat-yrs').value = d.stats.yrs;
+                document.getElementById('ad-stat-fac').value = d.stats.fac;
+                document.getElementById('ad-stat-stu').value = d.stats.stu;
+                document.getElementById('ad-stat-crs').value = d.stats.crs;
+
+                document.getElementById('ad-abt-title').value = d.about.title;
+                document.getElementById('ad-abt-d1').value = d.about.desc1;
+                document.getElementById('ad-abt-d2').value = d.about.desc2;
+                document.getElementById('ad-abt-img').value = d.about.img;
+                document.getElementById('ad-mis-t').value = d.about.misT;
+                document.getElementById('ad-mis-d').value = d.about.misD;
+                document.getElementById('ad-vis-t').value = d.about.visT;
+                document.getElementById('ad-vis-d').value = d.about.visD;
+
+                document.getElementById('ad-why-t').value = d.whyChoose.title;
+                document.getElementById('ad-why-d').value = d.whyChoose.desc;
+                for(let i=1; i<=4; i++) {
+                    document.getElementById(`ad-wf${i}-t`).value = d.whyChoose[`f${i}t`];
+                    document.getElementById(`ad-wf${i}-d`).value = d.whyChoose[`f${i}d`];
+                }
+
+                document.getElementById('ad-inf-t').value = d.infrastructure.title;
+                document.getElementById('ad-inf-d').value = d.infrastructure.desc;
+                document.getElementById('ad-inf-i1').value = d.infrastructure.img1;
+                document.getElementById('ad-inf-i2').value = d.infrastructure.img2;
+                for(let i=1; i<=3; i++) {
+                    document.getElementById(`ad-if${i}-t`).value = d.infrastructure[`f${i}t`];
+                    document.getElementById(`ad-if${i}-d`).value = d.infrastructure[`f${i}d`];
+                }
+
+                document.getElementById('ad-cnt-wa').value = d.contact.whatsapp;
+                document.getElementById('ad-cnt-ph').value = d.contact.displayPhone;
+                document.getElementById('ad-cnt-em').value = d.contact.email;
+                document.getElementById('ad-cnt-reg').value = d.contact.regional;
+                document.getElementById('ad-cnt-hq').value = d.contact.hq;
+                
+                document.getElementById('ad-ft-desc').value = d.footer.desc;
+                document.getElementById('ad-ft-copy').value = d.footer.copy;
+                document.getElementById('ad-ft-iso').value = d.footer.iso;
+                document.getElementById('ad-ft-fb').value = d.footer.fb;
+                document.getElementById('ad-ft-ig').value = d.footer.ig;
+                document.getElementById('ad-ft-tw').value = d.footer.tw;
+                document.getElementById('ad-ft-yt').value = d.footer.yt;
+
+                this.renderAdminCourses();
+                this.renderAdminGallery();
+                this.renderAdminTestimonials();
+            },
+            
+            // Dynamic Admin Lists
+            renderAdminCourses() {
+                document.getElementById('ad-courses-list').innerHTML = this.data.courses.map(c => `
+                    <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5 hover:border-red-500/50 group transition-colors shadow-inner">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-black/50 flex items-center justify-center text-primary"><i class="${c.icon} text-xl"></i></div>
+                            <div>
+                                <span class="text-sm font-bold text-white block">${c.title}</span>
+                                <span class="text-[10px] text-primary uppercase tracking-widest">${c.duration}</span>
+                            </div>
+                        </div>
+                        <button onclick="app.removeCourse('${c.id}')" class="text-red-500 opacity-0 group-hover:opacity-100 bg-red-500/20 p-2.5 rounded-lg hover:bg-red-500 hover:text-white transition-all"><i class="ph-bold ph-trash text-lg"></i></button>
+                    </div>
+                `).join('');
+            },
+            addCourse() {
+                const t = document.getElementById('ad-c-name').value;
+                const dur = document.getElementById('ad-c-dur').value;
+                const d = document.getElementById('ad-c-desc').value;
+                const i = document.getElementById('ad-c-icon').value || 'ph-desktop';
+                const img = document.getElementById('ad-c-img').value || 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80';
+                if(!t) return this.showToast("Course Name required", "error");
+                this.data.courses.push({ id: 'c'+Date.now(), title: t, duration: dur, desc: d, img: img, icon: i });
+                ['ad-c-name', 'ad-c-dur', 'ad-c-desc', 'ad-c-img'].forEach(id => document.getElementById(id).value = '');
+                this.renderAdminCourses();
+                this.showToast("Course Added", "success");
+            },
+            async removeCourse(id) { 
+                if(await this.customConfirm("Delete Course", "Are you sure you want to delete this course?")) { 
+                    this.data.courses = this.data.courses.filter(c => c.id !== id); 
+                    this.renderAdminCourses(); 
+                } 
+            },
+
+            renderAdminGallery() {
+                document.getElementById('ad-gallery-list').innerHTML = this.data.gallery.map((img, i) => `
+                    <div class="flex items-center justify-between gap-3 bg-white/5 p-2 rounded-xl border border-white/5 group hover:border-red-500/50 transition-colors">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <img src="${img}" class="w-12 h-12 rounded object-cover shrink-0 border border-white/10 shadow-lg">
+                            <span class="text-xs text-slate-400 truncate pr-2">${img}</span>
+                        </div>
+                        <button onclick="app.removeGallery(${i})" class="text-red-500 opacity-0 group-hover:opacity-100 bg-red-500/20 p-2.5 rounded-lg hover:bg-red-500 hover:text-white transition-all shrink-0"><i class="ph-bold ph-trash text-lg"></i></button>
+                    </div>
+                `).join('');
+            },
+            addGalleryImg() { 
+                const url = document.getElementById('ad-g-url').value;
+                if(!url) return this.showToast("Image URL required", "error");
+                this.data.gallery.push(url); 
+                document.getElementById('ad-g-url').value = '';
+                this.renderAdminGallery(); 
+                this.showToast("Image Added", "success");
+            },
+            async removeGallery(i) { 
+                if(await this.customConfirm("Delete Image", "Are you sure you want to remove this image?")) { 
+                    this.data.gallery.splice(i, 1); 
+                    this.renderAdminGallery(); 
+                } 
+            },
+
+            renderAdminTestimonials() {
+                document.getElementById('ad-testi-list').innerHTML = this.data.testimonials.map((t, i) => `
+                    <div class="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5 group hover:border-red-500/50 transition-colors">
+                        <div class="overflow-hidden flex-grow pr-4">
+                            <h4 class="text-sm font-bold text-white flex items-center gap-2">${t.name} <span class="text-primary text-[10px] px-2 py-0.5 bg-primary/20 rounded">${t.course}</span></h4>
+                            <p class="text-xs text-gray-400 mt-1 truncate">"${t.comment}"</p>
+                        </div>
+                        <button onclick="app.removeTestimonial('${t.id}')" class="text-red-500 opacity-0 group-hover:opacity-100 bg-red-500/20 p-2.5 rounded-lg hover:bg-red-500 hover:text-white transition-all shrink-0 ml-2"><i class="ph-bold ph-trash text-lg"></i></button>
+                    </div>
+                `).join('');
+            },
+            addTestimonial() {
+                const n = document.getElementById('ad-t-name').value;
+                const c = document.getElementById('ad-t-course').value;
+                const m = document.getElementById('ad-t-comment').value;
+                if(!n || !m) return this.showToast("Name and Comment required", "error");
+                const cols = ['primary', 'secondary', 'accent'];
+                this.data.testimonials.unshift({ id: 't'+Date.now(), name: n, course: c, comment: m, initial: n.charAt(0).toUpperCase(), col1: cols[Math.floor(Math.random()*3)], col2: cols[Math.floor(Math.random()*3)] });
+                ['ad-t-name', 'ad-t-course', 'ad-t-comment'].forEach(id => document.getElementById(id).value = '');
+                this.renderAdminTestimonials();
+                this.showToast("Story Added", "success");
+            },
+            async removeTestimonial(id) { 
+                if(await this.customConfirm("Delete Story", "Are you sure you want to remove this success story?")) { 
+                    this.data.testimonials = this.data.testimonials.filter(t => t.id !== id); 
+                    this.renderAdminTestimonials(); 
+                } 
+            },
+
+            async saveAndPublish() {
+                const confirmed = await this.customConfirm("Publish Changes", "Are you sure you want to save and publish all changes to the live site?");
+                if(!confirmed) return;
+
+                const d = this.data;
+                d.hero.estd = document.getElementById('ad-estd').value;
+                d.hero.title1 = document.getElementById('ad-title1').value;
+                d.hero.title2 = document.getElementById('ad-title2').value;
+                d.hero.desc = document.getElementById('ad-hero-desc').value;
+                d.hero.heroImg = document.getElementById('ad-hero-img').value;
+
+                d.stats.yrs = document.getElementById('ad-stat-yrs').value;
+                d.stats.fac = document.getElementById('ad-stat-fac').value;
+                d.stats.stu = document.getElementById('ad-stat-stu').value;
+                d.stats.crs = document.getElementById('ad-stat-crs').value;
+
+                d.about.title = document.getElementById('ad-abt-title').value;
+                d.about.desc1 = document.getElementById('ad-abt-d1').value;
+                d.about.desc2 = document.getElementById('ad-abt-d2').value;
+                d.about.img = document.getElementById('ad-abt-img').value;
+                d.about.misT = document.getElementById('ad-mis-t').value;
+                d.about.misD = document.getElementById('ad-mis-d').value;
+                d.about.visT = document.getElementById('ad-vis-t').value;
+                d.about.visD = document.getElementById('ad-vis-d').value;
+
+                d.whyChoose.title = document.getElementById('ad-why-t').value;
+                d.whyChoose.desc = document.getElementById('ad-why-d').value;
+                for(let i=1; i<=4; i++) {
+                    d.whyChoose[`f${i}t`] = document.getElementById(`ad-wf${i}-t`).value;
+                    d.whyChoose[`f${i}d`] = document.getElementById(`ad-wf${i}-d`).value;
+                }
+
+                d.infrastructure.title = document.getElementById('ad-inf-t').value;
+                d.infrastructure.desc = document.getElementById('ad-inf-d').value;
+                d.infrastructure.img1 = document.getElementById('ad-inf-i1').value;
+                d.infrastructure.img2 = document.getElementById('ad-inf-i2').value;
+                for(let i=1; i<=3; i++) {
+                    d.infrastructure[`f${i}t`] = document.getElementById(`ad-if${i}-t`).value;
+                    d.infrastructure[`f${i}d`] = document.getElementById(`ad-if${i}-d`).value;
+                }
+
+                d.contact.whatsapp = document.getElementById('ad-cnt-wa').value;
+                d.contact.displayPhone = document.getElementById('ad-cnt-ph').value;
+                d.contact.email = document.getElementById('ad-cnt-em').value;
+                d.contact.regional = document.getElementById('ad-cnt-reg').value;
+                d.contact.hq = document.getElementById('ad-cnt-hq').value;
+                
+                d.footer.desc = document.getElementById('ad-ft-desc').value;
+                d.footer.copy = document.getElementById('ad-ft-copy').value;
+                d.footer.iso = document.getElementById('ad-ft-iso').value;
+                d.footer.fb = document.getElementById('ad-ft-fb').value;
+                d.footer.ig = document.getElementById('ad-ft-ig').value;
+                d.footer.tw = document.getElementById('ad-ft-tw').value;
+                d.footer.yt = document.getElementById('ad-ft-yt').value;
+
+                localStorage.setItem('tcp_admin_data', JSON.stringify(this.data));
+                
+                // Hide Dashboard and Re-render
+                document.getElementById('admin-dashboard').classList.add('opacity-0');
+                setTimeout(() => {
+                    document.getElementById('admin-dashboard').classList.add('hidden');
+                    document.getElementById('admin-dashboard').classList.remove('flex');
+                    document.body.style.overflow = 'auto';
+                    this.renderSite();
+                    this.showToast("Changes Published Successfully!", "success");
+                }, 400);
+            }
+        };
+
+        // Initialize Lightbox global functions
+        function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+        window.onload = () => app.init();
     </script>
 </body>
 </html>
-
